@@ -1,143 +1,477 @@
-// CONFIGURAÇÃO:
-    // Quando a empresa definir o WhatsApp, informe o número com código do país,
-    // DDD e número, somente dígitos. Exemplo: "5586999999999".
-    const WHATSAPP_NUMBER = "5586999689918";
+"use strict";
 
-    const menuToggle = document.getElementById("menuToggle");
-    const mainNav = document.getElementById("mainNav");
+/* =====================================================================
+   CONFIGURAÇÃO OFICIAL DO GRUPO RS
+   ---------------------------------------------------------------------
+   - OFFICIAL_WHATSAPP: lista de números oficiais (só dígitos, com 55 + DDD).
+     É a ÚNICA fonte de verdade: o site inteiro (topo, hero, rodapé,
+     verificador anti-golpe e links do WhatsApp) lê daqui.
+   - CNPJ: preencha quando quiser exibir no rodapé (ex.: "00.000.000/0001-00").
+   Object.freeze impede que outro script altere esses valores em tempo de execução.
+   ===================================================================== */
+const CONFIG = Object.freeze({
+  OFFICIAL_WHATSAPP: Object.freeze(["5586999689918"]),
+  CNPJ: "",
+  COOLDOWN_SECONDS: 60,   // intervalo mínimo entre envios do formulário
+  MIN_FILL_SECONDS: 4,    // formulários preenchidos rápido demais são tratados como robô
+  MAX_MESSAGE: 800
+});
 
-    menuToggle.addEventListener("click", () => {
-      const isOpen = mainNav.classList.toggle("open");
-      menuToggle.setAttribute("aria-expanded", String(isOpen));
-      menuToggle.setAttribute("aria-label", isOpen ? "Fechar menu" : "Abrir menu");
-      menuToggle.textContent = isOpen ? "×" : "☰";
+const WA_HOST = "wa.me";
+const pageLoadedAt = Date.now();
+
+/* ---------------------------------------------------------------------
+   Utilidades de telefone
+   --------------------------------------------------------------------- */
+const onlyDigits = value => String(value || "").replace(/\D/g, "");
+
+/** Normaliza para 55 + DDD + número. Retorna null se não parecer um telefone brasileiro. */
+function normalizeBrPhone(value) {
+  let digits = onlyDigits(value).replace(/^00/, "");
+  if (digits.length === 10 || digits.length === 11) digits = "55" + digits;
+  if (!/^55\d{10,11}$/.test(digits)) return null;
+  // Celulares antigos sem o nono dígito: 55 + DDD + 8 dígitos começando em 6-9
+  if (digits.length === 12 && /[6-9]/.test(digits[4])) {
+    digits = digits.slice(0, 4) + "9" + digits.slice(4);
+  }
+  return digits;
+}
+
+function formatBrPhone(digits) {
+  const d = normalizeBrPhone(digits);
+  if (!d) return digits;
+  const ddd = d.slice(2, 4);
+  const rest = d.slice(4);
+  const split = rest.length === 9 ? 5 : 4;
+  return `+55 (${ddd}) ${rest.slice(0, split)}-${rest.slice(split)}`;
+}
+
+const OFFICIAL_NUMBERS = CONFIG.OFFICIAL_WHATSAPP.map(normalizeBrPhone).filter(Boolean);
+const PRIMARY_NUMBER = OFFICIAL_NUMBERS[0] || null;
+const isOfficialNumber = value => {
+  const n = normalizeBrPhone(value);
+  return Boolean(n) && OFFICIAL_NUMBERS.includes(n);
+};
+
+/* ---------------------------------------------------------------------
+   Higienização de texto (anti-injeção / anti-phishing)
+   - remove caracteres invisíveis e de inversão de direção (usados para
+     disfarçar links e nomes falsos)
+   - remove caracteres de controle
+   - neutraliza links colados no texto
+   - limita o tamanho
+   --------------------------------------------------------------------- */
+const INVISIBLE_CHARS = /[­​-‏‪-‮⁠-⁩﻿]/g;
+const CONTROL_CHARS = /[\u0000-\u0009\u000B-\u001F\u007F]/g;
+const LINK_PATTERN = /\b(?:https?:\/\/|www\.)\S+|\b[\w-]+\.(?:com|net|org|br|xyz|info|top|link|site|online|app|io|me|ly)(?:\/\S*)?\b/gi;
+
+function sanitize(value, maxLength, { multiline = false } = {}) {
+  let text = String(value ?? "")
+    .normalize("NFKC")
+    .replace(INVISIBLE_CHARS, "")
+    .replace(CONTROL_CHARS, " ")
+    .replace(LINK_PATTERN, "[link removido]");
+  text = multiline
+    ? text.replace(/[ ]{2,}/g, " ").replace(/\n{3,}/g, "\n\n")
+    : text.replace(/\s+/g, " ");
+  return text.trim().slice(0, maxLength);
+}
+
+/* ---------------------------------------------------------------------
+   Protocolo de atendimento (identifica a solicitação e protege contra
+   golpistas que não têm acesso a ele)
+   --------------------------------------------------------------------- */
+function generateProtocol() {
+  const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; // sem 0/O e 1/I
+  const bytes = new Uint8Array(5);
+  (window.crypto || window.msCrypto).getRandomValues(bytes);
+  const code = Array.from(bytes, b => alphabet[b % alphabet.length]).join("");
+  const now = new Date();
+  const date = `${String(now.getFullYear()).slice(2)}${String(now.getMonth() + 1).padStart(2, "0")}${String(now.getDate()).padStart(2, "0")}`;
+  return `RS-${date}-${code}`;
+}
+
+/** Monta o link do WhatsApp e confere que o destino é exatamente o número oficial. */
+function buildWhatsAppUrl(text) {
+  if (!PRIMARY_NUMBER) return null;
+  const raw = `https://${WA_HOST}/${PRIMARY_NUMBER}?text=${encodeURIComponent(text)}`;
+  try {
+    const url = new URL(raw);
+    const ok = url.protocol === "https:" && url.hostname === WA_HOST && url.pathname === `/${PRIMARY_NUMBER}`;
+    return ok ? url.href : null;
+  } catch {
+    return null;
+  }
+}
+
+function openExternal(href) {
+  const link = document.createElement("a");
+  link.href = href;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+}
+
+/* ---------------------------------------------------------------------
+   Armazenamento local seguro (pode falhar em modo privado)
+   --------------------------------------------------------------------- */
+const store = {
+  get(key) { try { return localStorage.getItem(key); } catch { return null; } },
+  set(key, value) { try { localStorage.setItem(key, value); } catch { /* ignora */ } }
+};
+
+/* =====================================================================
+   Preenche o número oficial em todos os pontos da página
+   ===================================================================== */
+const officialLabel = PRIMARY_NUMBER ? formatBrPhone(PRIMARY_NUMBER) : "Não configurado";
+document.querySelectorAll(".js-official-number").forEach(el => { el.textContent = officialLabel; });
+
+const footerCnpj = document.getElementById("footerCnpj");
+if (CONFIG.CNPJ) footerCnpj.textContent = `CNPJ ${CONFIG.CNPJ}`;
+else footerCnpj.remove();
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+/* =====================================================================
+   Navegação
+   ===================================================================== */
+const header = document.getElementById("siteHeader");
+const menuToggle = document.getElementById("menuToggle");
+const mainNav = document.getElementById("mainNav");
+
+function setMenu(open) {
+  mainNav.classList.toggle("open", open);
+  menuToggle.setAttribute("aria-expanded", String(open));
+  menuToggle.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
+}
+menuToggle.addEventListener("click", () => setMenu(!mainNav.classList.contains("open")));
+mainNav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => setMenu(false)));
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && mainNav.classList.contains("open")) {
+    setMenu(false);
+    menuToggle.focus();
+  }
+});
+
+window.addEventListener("scroll", () => {
+  header.classList.toggle("is-scrolled", window.scrollY > 10);
+}, { passive: true });
+
+if ("IntersectionObserver" in window) {
+  const navLinks = [...mainNav.querySelectorAll("a[href^='#']:not(.button)")];
+  const sections = navLinks.map(a => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+  const navObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      navLinks.forEach(a => a.classList.toggle("is-current", a.getAttribute("href") === `#${entry.target.id}`));
     });
+  }, { rootMargin: "-45% 0px -50% 0px" });
+  sections.forEach(s => navObserver.observe(s));
+}
 
-    mainNav.querySelectorAll("a").forEach(link => {
-      link.addEventListener("click", () => {
-        mainNav.classList.remove("open");
-        menuToggle.setAttribute("aria-expanded", "false");
-        menuToggle.setAttribute("aria-label", "Abrir menu");
-        menuToggle.textContent = "☰";
-      });
+/* =====================================================================
+   Unidades → pré-seleciona o serviço no formulário
+   ===================================================================== */
+const serviceSelect = document.getElementById("service");
+document.querySelectorAll(".service-link[data-service]").forEach(link => {
+  link.addEventListener("click", () => { serviceSelect.value = link.dataset.service; });
+});
+
+/* =====================================================================
+   Portfólio: filtros e ampliação
+   ===================================================================== */
+const portfolioFilters = document.querySelectorAll(".portfolio-filter");
+const portfolioItems = document.querySelectorAll(".portfolio-item");
+portfolioFilters.forEach(filter => {
+  filter.addEventListener("click", () => {
+    const category = filter.dataset.filter;
+    portfolioFilters.forEach(button => {
+      const active = button === filter;
+      button.classList.toggle("is-active", active);
+      button.setAttribute("aria-pressed", String(active));
     });
-
-    document.addEventListener("keydown", event => {
-      if (event.key === "Escape" && mainNav.classList.contains("open")) {
-        mainNav.classList.remove("open");
-        menuToggle.setAttribute("aria-expanded", "false");
-        menuToggle.setAttribute("aria-label", "Abrir menu");
-        menuToggle.textContent = "☰";
-        menuToggle.focus();
-      }
-    });
-
-    document.getElementById("year").textContent = new Date().getFullYear();
-
-    const serviceSelect = document.getElementById("service");
-    document.querySelectorAll(".service-link[data-service]").forEach(link => {
-      link.addEventListener("click", () => {
-        serviceSelect.value = link.dataset.service;
-      });
-    });
-
-    const portfolioFilters = document.querySelectorAll(".portfolio-filter");
-    const portfolioItems = document.querySelectorAll(".portfolio-item");
-    portfolioFilters.forEach(filter => {
-      filter.addEventListener("click", () => {
-        const category = filter.dataset.filter;
-
-        portfolioFilters.forEach(button => {
-          const isActive = button === filter;
-          button.classList.toggle("is-active", isActive);
-          button.setAttribute("aria-pressed", String(isActive));
-        });
-
-        portfolioItems.forEach(item => {
-          item.hidden = category !== "all" && item.dataset.category !== category;
-        });
-      });
-    });
-
-    const portfolioLightbox = document.getElementById("portfolioLightbox");
-    const lightboxImage = document.getElementById("lightboxImage");
-    const lightboxCaption = document.getElementById("lightboxCaption");
     portfolioItems.forEach(item => {
-      item.addEventListener("click", () => {
-        const image = item.querySelector("img");
-        const label = item.querySelector(".portfolio-label");
-        lightboxImage.src = image.src;
-        lightboxImage.alt = image.alt;
-        lightboxCaption.textContent = `${label.querySelector("span").textContent} — ${label.querySelector("strong").textContent}`;
-        portfolioLightbox.showModal();
-      });
+      item.hidden = category !== "all" && item.dataset.category !== category;
     });
+  });
+});
 
-    document.getElementById("lightboxClose").addEventListener("click", () => {
-      portfolioLightbox.close();
-    });
-    portfolioLightbox.addEventListener("click", event => {
-      if (event.target === portfolioLightbox) portfolioLightbox.close();
-    });
+const lightbox = document.getElementById("portfolioLightbox");
+const lightboxImage = document.getElementById("lightboxImage");
+const lightboxCaption = document.getElementById("lightboxCaption");
+portfolioItems.forEach(item => {
+  item.addEventListener("click", () => {
+    const image = item.querySelector("img");
+    const label = item.querySelector(".portfolio-label");
+    lightboxImage.src = image.src;
+    lightboxImage.alt = image.alt;
+    lightboxCaption.textContent = `${label.querySelector("span").textContent} — ${label.querySelector("strong").textContent}`;
+    lightbox.showModal();
+  });
+});
+document.getElementById("lightboxClose").addEventListener("click", () => lightbox.close());
+lightbox.addEventListener("click", event => { if (event.target === lightbox) lightbox.close(); });
 
-    const whatsappCta = document.getElementById("whatsappCta");
-    const quickMessage = encodeURIComponent("Olá, Grupo RS! Gostaria de conversar sobre um serviço.");
-    whatsappCta.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${quickMessage}`;
+/* =====================================================================
+   Verificador anti-golpe
+   ===================================================================== */
+const verifyForm = document.getElementById("verifyForm");
+const verifyResult = document.getElementById("verifyResult");
 
-    if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      const revealObserver = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            revealObserver.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.12 });
-      const revealTargets = document.querySelectorAll(".service-card, .step, .about-copy, .about-visual, .contact-panel, .portfolio-item");
-      document.body.classList.add("has-reveal");
-      revealTargets.forEach(target => {
-        target.classList.add("reveal");
-        revealObserver.observe(target);
-      });
+function showVerify(type, title, text) {
+  verifyResult.className = `verify-result is-${type}`;
+  verifyResult.replaceChildren();
+  const strong = document.createElement("strong");
+  strong.textContent = title;
+  verifyResult.append(strong, document.createTextNode(text));
+}
+
+verifyForm.addEventListener("submit", event => {
+  event.preventDefault();
+  const input = document.getElementById("verifyPhone").value;
+  const normalized = normalizeBrPhone(input);
+
+  if (!normalized) {
+    showVerify("warn", "Número incompleto.", " Digite o número com DDD, por exemplo (86) 99999-9999.");
+    return;
+  }
+  if (isOfficialNumber(normalized)) {
+    showVerify("ok", "✓ Este é um canal oficial do Grupo RS.",
+      ` ${formatBrPhone(normalized)}. Mesmo assim, confira se a pessoa informa o seu número de protocolo.`);
+  } else {
+    showVerify("bad", "✕ Este número NÃO é do Grupo RS.",
+      ` ${formatBrPhone(normalized)} não está na nossa lista oficial. Não faça pagamentos nem envie códigos. Bloqueie e denuncie o contato.`);
+  }
+});
+
+/* =====================================================================
+   Máscara de telefone e contador de caracteres
+   ===================================================================== */
+function maskPhone(input) {
+  const d = onlyDigits(input.value).slice(0, 11);
+  let out = d;
+  if (d.length > 2) out = `(${d.slice(0, 2)}) ${d.slice(2)}`;
+  if (d.length > 7) out = `(${d.slice(0, 2)}) ${d.slice(2, d.length - 4)}-${d.slice(-4)}`;
+  input.value = out;
+}
+["phone", "verifyPhone"].forEach(id => {
+  const el = document.getElementById(id);
+  el.addEventListener("input", () => {
+    if (!onlyDigits(el.value).startsWith("55") || onlyDigits(el.value).length <= 11) maskPhone(el);
+  });
+});
+
+const messageField = document.getElementById("message");
+const charCount = document.getElementById("charCount");
+messageField.addEventListener("input", () => {
+  charCount.textContent = `${messageField.value.length} / ${CONFIG.MAX_MESSAGE}`;
+});
+
+/* =====================================================================
+   Diálogo de confirmação antes de abrir o WhatsApp
+   ===================================================================== */
+const waDialog = document.getElementById("waDialog");
+const waProtocol = document.getElementById("waProtocol");
+const waPreview = document.getElementById("waPreview");
+let pendingWhatsApp = null;
+
+function askToOpenWhatsApp({ text, protocol, onConfirm }) {
+  const url = buildWhatsAppUrl(text);
+  if (!url) {
+    showFormMessage("Não foi possível validar o canal oficial do WhatsApp. Tente novamente mais tarde.", true);
+    return;
+  }
+  pendingWhatsApp = { url, onConfirm };
+  waProtocol.textContent = protocol;
+  waPreview.textContent = text;
+  waDialog.showModal();
+}
+
+document.getElementById("waCancel").addEventListener("click", () => {
+  pendingWhatsApp = null;
+  waDialog.close();
+});
+document.getElementById("waConfirm").addEventListener("click", () => {
+  if (!pendingWhatsApp) return;
+  const { url, onConfirm } = pendingWhatsApp;
+  pendingWhatsApp = null;
+  waDialog.close();
+  openExternal(url);
+  if (typeof onConfirm === "function") onConfirm();
+});
+waDialog.addEventListener("click", event => {
+  if (event.target === waDialog) { pendingWhatsApp = null; waDialog.close(); }
+});
+
+/* Botão flutuante: também passa pela confirmação e gera protocolo */
+document.getElementById("whatsappCta").addEventListener("click", () => {
+  const protocol = generateProtocol();
+  const text = `Olá, Grupo RS! Gostaria de conversar sobre um serviço.\nProtocolo do site: ${protocol}`;
+  askToOpenWhatsApp({ text, protocol });
+});
+
+/* =====================================================================
+   Formulário de contato
+   ===================================================================== */
+const contactForm = document.getElementById("contactForm");
+const formMessage = document.getElementById("formMessage");
+const submitButton = contactForm.querySelector(".form-submit");
+
+function showFormMessage(text, isError = false) {
+  formMessage.textContent = text;
+  formMessage.classList.add("visible");
+  formMessage.classList.toggle("is-error", isError);
+}
+
+function setFieldError(id, message) {
+  const input = document.getElementById(id);
+  const field = input.closest(".field");
+  let error = field.querySelector(".field-error");
+  if (!message) {
+    field.classList.remove("has-error");
+    input.removeAttribute("aria-invalid");
+    input.removeAttribute("aria-describedby");
+    if (error) error.remove();
+    return;
+  }
+  if (!error) {
+    error = document.createElement("span");
+    error.className = "field-error";
+    error.id = `${id}-error`;
+    field.appendChild(error);
+  }
+  error.textContent = message;
+  field.classList.add("has-error");
+  input.setAttribute("aria-invalid", "true");
+  input.setAttribute("aria-describedby", error.id);
+}
+
+contactForm.querySelectorAll("input, select, textarea").forEach(el => {
+  el.addEventListener("input", () => setFieldError(el.id, ""));
+  el.addEventListener("change", () => setFieldError(el.id, ""));
+});
+
+const EMAIL_PATTERN = /^[^\s@<>()[\]\\,;:"]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/;
+
+function validate(data) {
+  const errors = {};
+  if (data.name.length < 3 || !/[A-Za-zÀ-ÿ]/.test(data.name)) errors.name = "Informe seu nome.";
+  if (!normalizeBrPhone(data.phone)) errors.phone = "Informe um telefone válido com DDD.";
+  if (!EMAIL_PATTERN.test(data.email)) errors.email = "Informe um e-mail válido.";
+  if (data.city.length < 2) errors.city = "Informe a cidade da obra.";
+  if (!data.clientType) errors.clientType = "Selecione uma opção.";
+  if (!data.service) errors.service = "Selecione o serviço.";
+  if (data.message.length < 10) errors.message = "Descreva seu projeto com pelo menos 10 caracteres.";
+  if (!data.consent) errors.consent = "É necessário concordar para continuar.";
+  return errors;
+}
+
+const ALLOWED = {
+  clientType: ["Pessoa física", "Empresa", "Condomínio", "Instituição"],
+  service: ["Construção civil", "Projetos de engenharia", "Reformas", "Preciso de orientação"],
+  deadline: ["", "Imediatamente", "Em até 3 meses", "Entre 3 e 6 meses", "Ainda estou planejando"]
+};
+const pick = (value, list) => (list.includes(value) ? value : "");
+
+contactForm.addEventListener("submit", event => {
+  event.preventDefault();
+  formMessage.classList.remove("visible");
+
+  const fd = new FormData(contactForm);
+
+  // 1) Robôs: campo-armadilha preenchido ou envio rápido demais → descarta em silêncio
+  if (String(fd.get("website") || "").trim() !== "") return;
+  if ((Date.now() - pageLoadedAt) / 1000 < CONFIG.MIN_FILL_SECONDS) {
+    showFormMessage("Aguarde alguns segundos e tente novamente.", true);
+    return;
+  }
+
+  // 2) Limite de envios
+  const last = Number(store.get("grs_last_submit")) || 0;
+  const wait = Math.ceil(CONFIG.COOLDOWN_SECONDS - (Date.now() - last) / 1000);
+  if (wait > 0) {
+    showFormMessage(`Você enviou uma solicitação há pouco. Aguarde ${wait}s para enviar outra.`, true);
+    return;
+  }
+
+  // 3) Higienização + lista branca de opções
+  const data = {
+    name: sanitize(fd.get("name"), 80),
+    phone: sanitize(fd.get("phone"), 20),
+    city: sanitize(fd.get("city"), 60),
+    clientType: pick(fd.get("clientType"), ALLOWED.clientType),
+    service: pick(fd.get("service"), ALLOWED.service),
+    deadline: pick(fd.get("deadline") || "", ALLOWED.deadline),
+    message: sanitize(fd.get("message"), CONFIG.MAX_MESSAGE, { multiline: true }),
+    consent: fd.get("consent") === "on",
+    email: ""
+  };
+  // e-mail não passa pelo filtro de links (precisa do domínio); é validado pelo padrão abaixo
+  data.email = String(fd.get("email") || "").normalize("NFKC").replace(INVISIBLE_CHARS, "").replace(/\s/g, "").slice(0, 120);
+
+  // 4) Validação
+  const errors = validate(data);
+  ["name", "phone", "email", "city", "clientType", "service", "message", "consent"].forEach(id => setFieldError(id, errors[id] || ""));
+  const firstError = Object.keys(errors)[0];
+  if (firstError) {
+    document.getElementById(firstError).focus();
+    showFormMessage("Confira os campos destacados.", true);
+    return;
+  }
+
+  if (!PRIMARY_NUMBER) {
+    showFormMessage("O WhatsApp oficial não está configurado. Ajuste OFFICIAL_WHATSAPP em js/script.js.", true);
+    return;
+  }
+
+  // 5) Mensagem com protocolo
+  const protocol = generateProtocol();
+  const lines = [
+    "Olá, Grupo RS! Gostaria de solicitar uma proposta.",
+    `Protocolo do site: ${protocol}`,
+    "",
+    `Nome: ${data.name}`,
+    `Telefone: ${formatBrPhone(data.phone)}`,
+    `E-mail: ${data.email}`,
+    `Cidade da obra: ${data.city}`,
+    `Tipo de cliente: ${data.clientType}`,
+    `Serviço: ${data.service}`
+  ];
+  if (data.deadline) lines.push(`Início previsto: ${data.deadline}`);
+  lines.push("", `Descrição: ${data.message}`);
+
+  askToOpenWhatsApp({
+    text: lines.join("\n"),
+    protocol,
+    onConfirm() {
+      store.set("grs_last_submit", String(Date.now()));
+      contactForm.reset();
+      charCount.textContent = `0 / ${CONFIG.MAX_MESSAGE}`;
+      showFormMessage(`Solicitação preparada com o protocolo ${protocol}. Envie a mensagem no WhatsApp e guarde esse número: nossa equipe vai citá-lo na resposta.`);
+      submitButton.disabled = true;
+      setTimeout(() => { submitButton.disabled = false; }, CONFIG.COOLDOWN_SECONDS * 1000);
     }
+  });
+});
 
-    document.getElementById("contactForm").addEventListener("submit", function(event) {
-      event.preventDefault();
-
-      const formMessage = document.getElementById("formMessage");
-      const formData = new FormData(this);
-      const name = formData.get("name").trim();
-      const phone = formData.get("phone").trim();
-      const email = formData.get("email").trim();
-      const service = formData.get("service");
-      const message = formData.get("message").trim();
-
-      const text = [
-        "Olá, Grupo RS! Gostaria de solicitar informações/orçamento.",
-        "",
-        `Nome: ${name}`,
-        `Telefone: ${phone}`,
-        `E-mail: ${email}`,
-        `Serviço: ${service}`,
-        "",
-        `Descrição: ${message}`
-      ].join("\n");
-
-      if (!WHATSAPP_NUMBER) {
-        formMessage.textContent =
-          "O WhatsApp comercial ainda não foi configurado. Adicione o número da empresa à variável WHATSAPP_NUMBER no arquivo js/script.js.";
-        formMessage.classList.add("visible");
-        return;
+/* =====================================================================
+   Animação de entrada
+   ===================================================================== */
+if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        revealObserver.unobserve(entry.target);
       }
-
-      const cleanNumber = WHATSAPP_NUMBER.replace(/\D/g, "");
-      if (cleanNumber.length < 12 || cleanNumber.length > 13) {
-        formMessage.textContent =
-          "O número de WhatsApp configurado parece inválido. Confira o código do país, DDD e número.";
-        formMessage.classList.add("visible");
-        return;
-      }
-
-      const whatsappUrl = `https://wa.me/${cleanNumber}?text=${encodeURIComponent(text)}`;
-      window.location.assign(whatsappUrl);
     });
+  }, { threshold: 0.12 });
+  document.body.classList.add("has-reveal");
+  document.querySelectorAll(".service-card, .segment, .step, .about-copy, .about-visual, .rule, .verifier, .contact-panel, .portfolio-item, .faq-list")
+    .forEach(target => {
+      target.classList.add("reveal");
+      revealObserver.observe(target);
+    });
+}
