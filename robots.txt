@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://fborges44.github.io/GrupoRS/sitemap.xml
