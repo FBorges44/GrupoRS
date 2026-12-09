@@ -179,6 +179,14 @@ document.querySelectorAll(".service-link[data-service]").forEach(link => {
   link.addEventListener("click", () => { serviceSelect.value = link.dataset.service; });
 });
 
+// Vindo de uma página de serviço (index.html?servico=Reformas#contato): pré-seleciona o serviço.
+// Só aceita valores da lista branca do formulário.
+try {
+  const requested = new URLSearchParams(window.location.search).get("servico");
+  const allowedServices = ["Construção civil", "Projetos de engenharia", "Reformas"];
+  if (requested && allowedServices.includes(requested)) serviceSelect.value = requested;
+} catch { /* ignora */ }
+
 /* =====================================================================
    Portfólio: filtros e ampliação
    ===================================================================== */
@@ -457,9 +465,50 @@ contactForm.addEventListener("submit", event => {
 });
 
 /* =====================================================================
-   Animação de entrada
+   Animações
    ===================================================================== */
-if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// Barra de progresso da leitura
+const progressBar = document.getElementById("scrollProgress");
+if (progressBar && !reduceMotion) {
+  let ticking = false;
+  const updateProgress = () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    progressBar.style.transform = `scaleX(${max > 0 ? Math.min(window.scrollY / max, 1) : 0})`;
+    ticking = false;
+  };
+  window.addEventListener("scroll", () => {
+    if (!ticking) { requestAnimationFrame(updateProgress); ticking = true; }
+  }, { passive: true });
+  updateProgress();
+}
+
+// Contadores dos pilares
+const counters = document.querySelectorAll("[data-count]");
+if (counters.length && "IntersectionObserver" in window && !reduceMotion) {
+  const countObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+      const target = Number(el.dataset.count) || 0;
+      const start = performance.now();
+      const duration = 1100;
+      const step = now => {
+        const t = Math.min((now - start) / duration, 1);
+        el.textContent = String(Math.round(target * (1 - Math.pow(1 - t, 3))));
+        if (t < 1) requestAnimationFrame(step);
+      };
+      el.textContent = "0";
+      requestAnimationFrame(step);
+      countObserver.unobserve(el);
+    });
+  }, { threshold: 0.6 });
+  counters.forEach(el => countObserver.observe(el));
+}
+
+/* Revelação ao rolar */
+if ("IntersectionObserver" in window && !reduceMotion) {
   const revealObserver = new IntersectionObserver(entries => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
@@ -469,7 +518,7 @@ if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-mot
     });
   }, { threshold: 0.12 });
   document.body.classList.add("has-reveal");
-  document.querySelectorAll(".service-card, .segment, .step, .about-copy, .about-visual, .rule, .verifier, .contact-panel, .portfolio-item, .faq-list")
+  document.querySelectorAll(".service-card, .segment, .step, .about-copy, .about-visual, .rule, .verifier, .contact-panel, .portfolio-item, .faq-list, .area-list li, .commitment")
     .forEach(target => {
       target.classList.add("reveal");
       revealObserver.observe(target);
