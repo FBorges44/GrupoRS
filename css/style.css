@@ -642,6 +642,16 @@ body:not(.has-reveal) .step::after, .step.is-visible::after { transform: scaleX(
 .whatsapp-float svg { width: 22px; height: 22px; }
 .topbar-secure { color: var(--gold-light); font-weight: 600; letter-spacing: .04em; }
 
+.footer-wa {
+  display: inline-flex; align-items: center; gap: 10px; width: fit-content; padding: 10px 14px; margin: 2px 0 4px;
+  border: 1px solid rgba(255,255,255,.18); border-radius: 999px; background: transparent; color: #DDE5EC; font-size: .8rem; cursor: pointer; transition: .2s;
+}
+.footer-wa:hover { border-color: var(--green); background: var(--green); color: var(--white); }
+.footer-wa svg { width: 18px; height: 18px; fill: #43C08E; }
+.footer-wa:hover svg { fill: var(--white); }
+.footer-wa b { color: var(--white); font-weight: 700; white-space: nowrap; }
+.footer-wa span { text-align: left; }
+
 /* Foto no hero */
 .hero-photo { position: relative; margin: 0; justify-self: end; width: min(100%, 400px); }
 .hero-photo img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 62%; border: 1px solid rgba(216,182,111,.5); box-shadow: 0 30px 60px rgba(0,0,0,.4); }
