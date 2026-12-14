@@ -29,7 +29,7 @@
   <meta property="og:image:alt" content="Grupo RS Engenharia Civil — Teresina-PI">
   <meta name="twitter:card" content="summary_large_image">
 
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-64.png" type="image/png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preload" as="image" href="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=2000&q=80">
 
@@ -43,7 +43,7 @@
         "@id": "https://fborges44.github.io/GrupoRS/#empresa",
         "name": "Grupo RS Engenharia Civil",
         "alternateName": "Grupo RS",
-        "description": "Construtora e empresa de engenharia civil em Teresina-PI: construção civil, projetos de engenharia e reformas.",
+        "description": "Construtora e empresa de engenharia civil em Teresina-PI: construção civil, projetos de engenharia e avaliação de imóveis.",
         "url": "https://fborges44.github.io/GrupoRS/",
         "logo": "https://fborges44.github.io/GrupoRS/assets/apple-touch-icon.png",
         "image": "https://fborges44.github.io/GrupoRS/assets/og-image.png",
@@ -73,7 +73,7 @@
           "itemListElement": [
             { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Construção civil em Teresina", "url": "https://fborges44.github.io/GrupoRS/construcao-civil-teresina.html" } },
             { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Projetos de engenharia em Teresina", "url": "https://fborges44.github.io/GrupoRS/projetos-de-engenharia-teresina.html" } },
-            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Reformas em Teresina", "url": "https://fborges44.github.io/GrupoRS/reformas-em-teresina.html" } }
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Avaliação de imóveis no Piauí, Ceará e Maranhão" } }
           ]
         }
       },
@@ -135,7 +135,7 @@
     },
     {
       "@type": "Question",
-      "name": "Quanto custa construir ou reformar em Teresina?",
+      "name": "Quanto custa construir em Teresina?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "O valor depende do tipo de obra, da metragem, do padrão de acabamento e do terreno. Por isso fazemos um diagnóstico antes de apresentar o orçamento. Descreva seu projeto no formulário para receber uma proposta."
@@ -183,7 +183,7 @@
   <div class="notice-bar" role="region" aria-label="Informação importante">
     <div class="container notice-inner">
       <span class="notice-tag">Informação importante</span>
-      <p><strong>21/12: lançamento dos spoilers do nosso novo projeto.</strong> Fique atento às atualizações aqui no site e no WhatsApp oficial.</p>
+      <p><strong>A partir de 21/12: uma peça do nosso novo projeto revelada por dia.</strong> Fique atento às atualizações aqui no site e no WhatsApp oficial.</p>
       <a class="notice-link" href="#lancamento">Saiba mais →</a>
     </div>
   </div>
@@ -209,11 +209,7 @@
   <header class="site-header" id="siteHeader">
     <div class="container header-inner">
       <a class="brand" href="#inicio" aria-label="Grupo RS - início">
-        <span class="brand-mark">RS</span>
-        <span>
-          <span class="brand-name">GRUPO RS</span>
-          <span class="brand-subtitle">ENGENHARIA CIVIL</span>
-        </span>
+        <img class="brand-logo" src="assets/logo-grupo-rs-natal.png" alt="Grupo R&amp;S – Construindo Valor. Desenvolvendo Futuro." width="560" height="258">
       </a>
 
       <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mainNav">
@@ -283,26 +279,36 @@
     <!-- FAIXA ANIMADA DE SERVIÇOS -->
     <div class="marquee" aria-hidden="true">
       <div class="marquee-track">
-        <span>Casa própria</span><span>Processo documental</span><span>Alvará de construção</span><span>Cartório</span><span>Construção da casa</span><span>Portal do Cliente</span><span>Avaliação de imóveis</span><span>Reformas</span>
-        <span>Casa própria</span><span>Processo documental</span><span>Alvará de construção</span><span>Cartório</span><span>Construção da casa</span><span>Portal do Cliente</span><span>Avaliação de imóveis</span><span>Reformas</span>
+        <span>Casa própria</span><span>Processo documental</span><span>Alvará de construção</span><span>Cartório</span><span>Construção da casa</span><span>Portal do Cliente</span><span>Avaliação de imóveis</span><span>Projetos de engenharia</span>
+        <span>Casa própria</span><span>Processo documental</span><span>Alvará de construção</span><span>Cartório</span><span>Construção da casa</span><span>Portal do Cliente</span><span>Avaliação de imóveis</span><span>Projetos de engenharia</span>
       </div>
     </div>
 
-    <!-- LANÇAMENTO 21/12 -->
+    <!-- LANÇAMENTO 21/12: quebra-cabeça que revela uma peça por dia -->
     <section class="launch" id="lancamento">
       <div class="container launch-inner">
         <div class="launch-copy">
-          <span class="eyebrow">Novo projeto · 21/12</span>
-          <h2>Vem aí o novo projeto do Grupo RS.</h2>
-          <p>No dia <strong>21 de dezembro</strong> começamos a revelar os primeiros spoilers do nosso novo empreendimento. Faça seu pré-cadastro para ser avisado primeiro e fique atento às atualizações.</p>
+          <span class="eyebrow">Novo projeto · a partir de 21/12</span>
+          <h2>Um spoiler por dia. Monte com a gente.</h2>
+          <p>A partir de <strong>21 de dezembro</strong>, uma nova peça deste quebra-cabeça é revelada a cada dia. Volte todo dia para descobrir mais do novo projeto do Grupo R&amp;S, e faça seu pré-cadastro para ser avisado primeiro.</p>
+          <div class="launch-countdown" id="launchCountdown" aria-live="polite">
+            <div><strong data-unit="days">--</strong><span>dias</span></div>
+            <div><strong data-unit="hours">--</strong><span>horas</span></div>
+            <div><strong data-unit="minutes">--</strong><span>min</span></div>
+            <p class="launch-status" id="launchStatus">Próxima peça em</p>
+          </div>
           <a class="button" href="#contato">Quero ser avisado <span class="arrow">↗</span></a>
         </div>
-        <div class="launch-countdown" id="launchCountdown" data-launch="2026-12-21T00:00:00-03:00" aria-live="polite">
-          <div><strong data-unit="days">--</strong><span>dias</span></div>
-          <div><strong data-unit="hours">--</strong><span>horas</span></div>
-          <div><strong data-unit="minutes">--</strong><span>min</span></div>
-          <p class="launch-status" id="launchStatus">Contagem para o lançamento dos spoilers</p>
-        </div>
+
+        <!-- Para trocar a foto: salve em assets/quebra-cabeca.jpg (ideal 1200x900).
+             data-start = dia da 1ª peça · data-cols x data-rows = total de peças (1 por dia). -->
+        <figure class="puzzle" id="puzzle"
+          data-start="2026-12-21" data-cols="4" data-rows="3"
+          data-image="assets/quebra-cabeca.jpg"
+          data-fallback="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&amp;fit=crop&amp;w=1200&amp;q=80">
+          <svg class="puzzle-svg" id="puzzleSvg" viewBox="0 0 1200 900" role="img" aria-labelledby="puzzleCaption"></svg>
+          <figcaption class="puzzle-caption" id="puzzleCaption">Quebra-cabeça do novo projeto</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -350,7 +356,7 @@
         <div class="section-heading section-heading-row">
           <div>
             <span class="eyebrow">Unidades de negócio</span>
-            <h2>Construção, projetos e reformas para a sua casa.</h2>
+            <h2>Construção, projetos e avaliação de imóveis.</h2>
           </div>
           <p>Cada unidade tem foco próprio, mas trabalha com os mesmos padrões de planejamento, documentação e comunicação com o cliente.</p>
         </div>
@@ -387,18 +393,18 @@
           </article>
 
           <article class="service-card">
-            <span class="service-number">03 / REFORMAS</span>
+            <span class="service-number">03 / AVALIAÇÕES</span>
             <div class="service-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="m14 6 4 4M4 20l4.5-1 10-10a2.12 2.12 0 0 0-3-3l-10 10L4 20ZM4 4h5M4 8h3M16 20h4"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7M5 10v10h14V10"/><circle cx="12" cy="14" r="3"/><path d="m14.2 16.2 2.3 2.3"/></svg>
             </div>
-            <h3><a href="reformas-em-teresina.html">Reformas</a></h3>
-            <p>Modernização, adequação e renovação de ambientes, com atenção ao uso, à funcionalidade e ao acabamento.</p>
+            <h3><a href="#atuacao">Avaliação de imóveis</a></h3>
+            <p>Laudos e avaliações de imóveis para compra, venda e financiamento no Piauí, no Ceará e no Maranhão.</p>
             <ul class="service-list">
-              <li>Reformas residenciais e comerciais</li>
-              <li>Adequação de espaços corporativos</li>
-              <li>Retrofit e modernização</li>
+              <li>Avaliação para financiamento</li>
+              <li>Laudo técnico do imóvel</li>
+              <li>Atendimento no PI, CE e MA</li>
             </ul>
-            <div class="service-actions"><a class="service-link" href="#contato" data-service="Reforma">Solicitar proposta <span>→</span></a><a class="service-more" href="reformas-em-teresina.html">Saiba mais</a></div>
+            <div class="service-actions"><a class="service-link" href="#contato" data-service="Avaliação de imóvel">Solicitar avaliação <span>→</span></a><a class="service-more" href="#atuacao">Onde atendemos</a></div>
           </article>
         </div>
       </div>
@@ -531,7 +537,6 @@
             <button class="portfolio-filter is-active" type="button" data-filter="all" aria-pressed="true">Todos</button>
             <button class="portfolio-filter" type="button" data-filter="construcao" aria-pressed="false">Construção</button>
             <button class="portfolio-filter" type="button" data-filter="projetos" aria-pressed="false">Projetos</button>
-            <button class="portfolio-filter" type="button" data-filter="reformas" aria-pressed="false">Reformas</button>
           </div>
         </div>
         <div class="portfolio-grid">
@@ -543,9 +548,9 @@
             <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=800&q=85" alt="Estudo arquitetônico e projeto" loading="lazy">
             <div class="portfolio-label"><span>Projetos</span><strong>Planejamento em cada detalhe</strong></div>
           </button>
-          <button class="portfolio-item" type="button" data-category="reformas" aria-label="Ampliar: reformas">
+          <button class="portfolio-item" type="button" data-category="construcao" aria-label="Ampliar: interiores">
             <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=85" alt="Interior residencial contemporâneo" loading="lazy">
-            <div class="portfolio-label"><span>Reformas</span><strong>Novas possibilidades para ambientes</strong></div>
+            <div class="portfolio-label"><span>Construção</span><strong>Ambientes pensados para a família</strong></div>
           </button>
           <button class="portfolio-item" type="button" data-category="construcao" aria-label="Ampliar: execução">
             <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=800&q=85" alt="Equipe trabalhando em canteiro de obras" loading="lazy">
@@ -642,7 +647,7 @@
             <p>Depende de cada etapa: processo documental, alvará de construção, cartório e construção. Mostramos o prazo estimado de cada uma na seção <a href="#etapas">Etapas</a> e atualizamos o andamento no Portal do Cliente.</p>
           </details>
           <details>
-            <summary>Quanto custa construir ou reformar em Teresina?</summary>
+            <summary>Quanto custa construir em Teresina?</summary>
             <p>O valor depende do tipo de obra, da metragem, do padrão de acabamento e do terreno. Por isso fazemos um diagnóstico antes de apresentar o orçamento. Descreva seu projeto no formulário para receber uma proposta.</p>
           </details>
           <details>
@@ -735,7 +740,6 @@
                     <option value="">Selecione</option>
                     <option>Quero comprar minha casa</option>
                     <option>Construir no meu terreno</option>
-                    <option>Reforma</option>
                     <option>Avaliação de imóvel</option>
                     <option>Projetos de engenharia</option>
                   </select>
@@ -794,16 +798,14 @@
     <div class="container footer-grid">
       <div class="footer-brand">
         <a class="brand" href="#inicio" aria-label="Grupo RS - início">
-          <span class="brand-mark">RS</span>
-          <span><span class="brand-name">GRUPO RS</span><span class="brand-subtitle">ENGENHARIA CIVIL</span></span>
+          <img class="brand-logo" src="assets/logo-grupo-rs-natal.png" alt="Grupo R&amp;S – Construindo Valor. Desenvolvendo Futuro." width="560" height="258">
         </a>
-        <p>Casa própria, construção, projetos e reformas em Teresina–PI. Avaliações de imóveis no PI, CE e MA.</p>
+        <p>Casa própria, construção e projetos em Teresina–PI. Avaliações de imóveis no PI, CE e MA.</p>
       </div>
       <div>
         <h3>Serviços</h3>
         <a href="construcao-civil-teresina.html">Construção civil em Teresina</a>
         <a href="projetos-de-engenharia-teresina.html">Projetos de engenharia</a>
-        <a href="reformas-em-teresina.html">Reformas em Teresina</a>
         <a href="#atuacao">Área de atuação</a>
         <a href="portal-cliente.html">Portal do Cliente</a>
       </div>
@@ -833,5 +835,6 @@
 
   <noscript><p class="noscript">Ative o JavaScript para usar o formulário. WhatsApp oficial: +55 (86) 99968-9918.</p></noscript>
   <script src="js/script.js" defer></script>
+  <script src="js/natal.js" defer></script>
 </body>
 </html>
