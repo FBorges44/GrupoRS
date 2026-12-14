@@ -1,0 +1,21 @@
+{
+  "_como_usar": "Diário de obra público. Para nova entrada: copie um bloco, mude data (AAAA-MM-DD), obra, titulo, texto e foto (salve a foto em assets/obras/). Entradas mais recentes aparecem primeiro. Não coloque nome ou dados de clientes.",
+  "entradas": [
+    {
+      "data": "2026-10-30",
+      "obra": "Entrega de chaves",
+      "titulo": "Mais uma família na casa própria",
+      "texto": "Entrega das chaves com a equipe do Grupo R&S. Casa pronta, vistoriada e documentada.",
+      "foto": "assets/obras/entrega-chaves-2026-10-30.jpg",
+      "foto_alt": "Equipe do Grupo R&S entregando as chaves da casa nova"
+    },
+    {
+      "data": "2026-11-10",
+      "obra": "Canteiro de obras",
+      "titulo": "Preparação do terreno",
+      "texto": "Equipe no canteiro acompanhando a preparação e o nivelamento do terreno para o início da próxima etapa.",
+      "foto": "assets/obras/canteiro-2026-11-10.jpg",
+      "foto_alt": "Equipe do Grupo R&S no canteiro de obras"
+    }
+  ]
+}

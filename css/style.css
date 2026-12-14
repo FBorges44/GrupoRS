@@ -506,10 +506,7 @@ body:not(.has-reveal) .step::after, .step.is-visible::after { transform: scaleX(
 .segment:hover svg { transform: translateY(-4px) scale(1.08); }
 .faq-list details[open] p { animation: rise .45s ease both; }
 .about-note { animation: float-y 6s ease-in-out infinite; }
-.whatsapp-float::before {
-  content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--green);
-  z-index: -1; animation: pulse-ring 2.4s ease-out infinite;
-}
+.whatsapp-float::before { content: none; }
 .whatsapp-float { isolation: isolate; }
 
 /* =========================================================
@@ -639,6 +636,70 @@ body:not(.has-reveal) .step::after, .step.is-visible::after { transform: scaleX(
 .snow-toggle:hover { background: var(--navy); }
 .notice-natal { font-weight: 700; }
 
+/* WhatsApp discreto: só o ícone, menor */
+.whatsapp-float { right: 20px; bottom: 20px; width: 48px; height: 48px; min-height: 0; padding: 0; justify-content: center; opacity: .9; box-shadow: 0 6px 18px rgba(5,42,29,.25); }
+.whatsapp-float:hover { opacity: 1; }
+.whatsapp-float svg { width: 22px; height: 22px; }
+.topbar-secure { color: var(--gold-light); font-weight: 600; letter-spacing: .04em; }
+
+.footer-wa {
+  display: inline-flex; align-items: center; gap: 10px; width: fit-content; padding: 10px 14px; margin: 2px 0 4px;
+  border: 1px solid rgba(255,255,255,.18); border-radius: 999px; background: transparent; color: #DDE5EC; font-size: .8rem; cursor: pointer; transition: .2s;
+}
+.footer-wa:hover { border-color: var(--green); background: var(--green); color: var(--white); }
+.footer-wa svg { width: 18px; height: 18px; fill: #43C08E; }
+.footer-wa:hover svg { fill: var(--white); }
+.footer-wa b { color: var(--white); font-weight: 700; white-space: nowrap; }
+.footer-wa span { text-align: left; }
+
+/* Foto no hero */
+.hero-photo { position: relative; margin: 0; justify-self: end; width: min(100%, 400px); }
+.hero-photo img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 62%; border: 1px solid rgba(216,182,111,.5); box-shadow: 0 30px 60px rgba(0,0,0,.4); }
+.hero-photo figcaption { position: absolute; left: -24px; bottom: 26px; padding: 14px 18px; background: var(--gold); color: var(--navy); box-shadow: var(--shadow); }
+.hero-photo figcaption strong { display: block; font-family: var(--display); font-size: .95rem; }
+.hero-photo figcaption span { display: block; font-size: .74rem; }
+
+/* Diário de obra */
+.diary { background: var(--white); }
+.diary .section-heading-row > p a { color: var(--blue); font-weight: 700; }
+.diary-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.diary-item { display: flex; flex-direction: column; border: 1px solid var(--line); background: var(--white); transition: transform .25s, box-shadow .25s; }
+.diary-item:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+.diary-item img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.diary-body { padding: 20px 22px 24px; border-top: 3px solid var(--gold); }
+.diary-meta { display: flex; flex-wrap: wrap; gap: 6px 12px; color: var(--gold); font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.diary-meta span { color: var(--muted); }
+.diary-body h3 { margin-top: 8px; color: var(--navy); font-family: var(--display); font-size: 1.08rem; }
+.diary-body p { margin-top: 6px; color: var(--muted); font-size: .86rem; }
+.diary-empty { grid-column: 1 / -1; color: var(--muted); }
+
+/* Localização estilo app de corrida */
+.location { background: var(--off-white); }
+.location-map { position: relative; min-height: 460px; overflow: hidden; border: 1px solid var(--line); background: #E8EAED; }
+.location-map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; filter: grayscale(.85) contrast(1.05); }
+.ride-card {
+  position: absolute; left: 24px; top: 24px; bottom: 24px; width: min(360px, calc(100% - 48px));
+  display: flex; flex-direction: column; gap: 18px; padding: 24px; background: var(--white);
+  border-radius: 14px; box-shadow: 0 18px 50px rgba(0,0,0,.22);
+}
+.ride-route { position: relative; display: grid; gap: 18px; }
+.ride-route li { position: relative; padding-left: 28px; }
+.ride-route li::before { content: ""; position: absolute; left: 0; top: 20px; width: 12px; height: 12px; background: #000; }
+.ride-from::before { border-radius: 50%; }
+.ride-from::after { content: ""; position: absolute; left: 5px; top: 36px; bottom: -22px; width: 2px; background: #C9CDD2; }
+.ride-route small { display: block; color: var(--muted); font-size: .68rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.ride-route strong { display: block; color: #000; font-family: var(--display); font-size: 1rem; }
+.ride-route span { display: block; margin-top: 2px; color: var(--muted); font-size: .82rem; line-height: 1.5; }
+.ride-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: auto; }
+.ride-btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 14px;
+  border-radius: 10px; background: #EEF0F2; color: #000; font-size: .84rem; font-weight: 700; text-decoration: none; transition: background .2s;
+}
+.ride-btn:hover { background: #E1E4E8; }
+.ride-btn-uber { grid-column: 1 / -1; background: #000; color: #FFF; }
+.ride-btn-uber:hover { background: #222; }
+.ride-hours { color: var(--muted); font-size: .76rem; }
+
 /* Área de atuação */
 .atuacao { display: grid; gap: 18px; }
 .atuacao-card { padding: 26px; border: 1px solid var(--line); background: var(--white); }
@@ -670,6 +731,8 @@ body:not(.has-reveal) .step::after, .step.is-visible::after { transform: scaleX(
   .security-grid { grid-template-columns: 1fr; }
   .areas-grid, .page-hero-grid, .audience, .launch-inner, .portal-teaser-grid { grid-template-columns: 1fr; gap: 40px; }
   .steps-build { max-width: none; }
+  .hero-photo { justify-self: start; width: min(100%, 360px); }
+  .diary-list { grid-template-columns: 1fr 1fr; }
   .page-hero-media { max-width: 560px; }
 }
 @media (max-width: 960px) {
@@ -735,6 +798,11 @@ body:not(.has-reveal) .step::after, .step.is-visible::after { transform: scaleX(
   .brand-logo { height: 46px; }
   .brand-tag { display: none; }
   .area-list { grid-template-columns: 1fr; }
+  .diary-list { grid-template-columns: 1fr; }
+  .hero-photo figcaption { left: 12px; }
+  .location-map { min-height: 0; display: flex; flex-direction: column; }
+  .location-map iframe { position: relative; height: 300px; }
+  .ride-card { position: relative; inset: auto; width: auto; border-radius: 0; box-shadow: none; }
   .segment { border-right: 0; border-bottom: 1px solid var(--line); }
   .segment:last-child { border-bottom: 0; }
   .step::after { display: none; }
@@ -747,7 +815,6 @@ body:not(.has-reveal) .step::after, .step.is-visible::after { transform: scaleX(
   .wa-dialog-actions { flex-direction: column-reverse; }
   .wa-dialog-actions .button { width: 100%; }
   .whatsapp-float span { display: none; }
-  .whatsapp-float { padding: 0 15px; }
   .footer-grid { grid-template-columns: 1fr; }
   .footer-bottom { flex-direction: column; }
   .simple-nav a:not(.button) { display: none; }

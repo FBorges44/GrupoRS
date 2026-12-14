@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <!-- Segurança: limita de onde a página pode carregar scripts, estilos, fontes e imagens.
        Bloqueia scripts injetados por terceiros (XSS) e envio de formulários para outros sites. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https://images.unsplash.com data:; connect-src 'self'; form-action 'none'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https://images.unsplash.com data:; connect-src 'self'; frame-src https://www.google.com https://maps.google.com; form-action 'none'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="theme-color" content="#0B1D32">
 
@@ -43,7 +43,7 @@
         "@id": "https://fborges44.github.io/GrupoRS/#empresa",
         "name": "Grupo RS Engenharia Civil",
         "alternateName": "Grupo RS",
-        "description": "Construtora e empresa de engenharia civil em Teresina-PI: construção civil, projetos de engenharia e avaliação de imóveis.",
+        "description": "Construtora e empresa de engenharia civil em Teresina-PI: construções, avaliações de imóveis e gerência de obras.",
         "url": "https://fborges44.github.io/GrupoRS/",
         "logo": "https://fborges44.github.io/GrupoRS/assets/apple-touch-icon.png",
         "image": "https://fborges44.github.io/GrupoRS/assets/og-image.png",
@@ -51,6 +51,8 @@
         "priceRange": "Sob orçamento",
         "address": {
           "@type": "PostalAddress",
+          "streetAddress": "R. Walfran Batista, 351 - São João",
+          "postalCode": "64046-470",
           "addressLocality": "Teresina",
           "addressRegion": "PI",
           "addressCountry": "BR"
@@ -72,7 +74,7 @@
           "name": "Serviços de engenharia civil",
           "itemListElement": [
             { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Construção civil em Teresina", "url": "https://fborges44.github.io/GrupoRS/construcao-civil-teresina.html" } },
-            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Projetos de engenharia em Teresina", "url": "https://fborges44.github.io/GrupoRS/projetos-de-engenharia-teresina.html" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Gerência de obras em Teresina", "url": "https://fborges44.github.io/GrupoRS/projetos-de-engenharia-teresina.html" } },
             { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Avaliação de imóveis no Piauí, Ceará e Maranhão" } }
           ]
         }
@@ -183,7 +185,7 @@
   <div class="notice-bar" role="region" aria-label="Informação importante">
     <div class="container notice-inner">
       <span class="notice-tag">Informação importante</span>
-      <p><strong>A partir de 21/12: uma peça do nosso novo projeto revelada por dia.</strong> Fique atento às atualizações aqui no site e no WhatsApp oficial.</p>
+      <p><strong>A partir de 21/12: uma peça do nosso novo projeto revelada por dia.</strong> Fique atento às atualizações aqui no site.</p>
       <a class="notice-link" href="#lancamento">Saiba mais →</a>
     </div>
   </div>
@@ -199,10 +201,7 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
         Seg. a sex. · 8h às 18h
       </span>
-      <a class="topbar-item topbar-secure" href="#seguranca">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.4 8.4 8 9 4.6-.6 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>
-        Canal oficial: <strong class="js-official-number">+55 (86) 99968-9918</strong>
-      </a>
+      <span class="topbar-item topbar-secure">Construções · Avaliações de Imóveis · Gerência</span>
     </div>
   </div>
 
@@ -220,9 +219,9 @@
         <a href="#grupo">O Grupo</a>
         <a href="#atuacao">Atuação</a>
         <a href="#etapas">Etapas</a>
+        <a href="#diario">Diário de obra</a>
         <a href="#portal">Portal do Cliente</a>
-        <a href="#portfolio">Portfólio</a>
-        <a href="#seguranca">Segurança</a>
+        <a href="#localizacao">Localização</a>
         <a href="#faq">Dúvidas</a>
         <a class="button header-cta" href="#contato">Fazer pré-cadastro <span class="arrow">↗</span></a>
       </nav>
@@ -234,7 +233,7 @@
     <section class="hero" id="inicio">
       <div class="container hero-inner">
         <div class="hero-copy">
-          <span class="eyebrow hero-anim">Construtora em Teresina – PI</span>
+          <span class="eyebrow hero-anim">Construções · Avaliações de Imóveis · Gerência</span>
           <h1 class="hero-anim">Sua casa própria com <span class="hero-highlight">segurança em cada etapa.</span></h1>
           <p class="hero-anim">
             O Grupo RS cuida de tudo para você: documentação, alvará de construção,
@@ -247,23 +246,10 @@
           </div>
         </div>
 
-        <aside class="hero-card hero-anim" aria-label="Canal oficial de atendimento">
-          <div class="hero-card-head">
-            <span class="shield" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.4 8.4 8 9 4.6-.6 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>
-            </span>
-            <div>
-              <strong>Atendimento verificado</strong>
-              <span>Único WhatsApp oficial do Grupo RS</span>
-            </div>
-          </div>
-          <p class="hero-card-number js-official-number">+55 (86) 99968-9918</p>
-          <ul class="hero-card-list">
-            <li>Toda solicitação recebe um <b>número de protocolo</b></li>
-            <li>Nunca pedimos códigos, senhas ou PIX para pessoa física</li>
-            <li>Recebeu contato de outro número? <a href="#verificador">Verifique aqui</a></li>
-          </ul>
-        </aside>
+        <figure class="hero-photo hero-anim">
+          <img src="assets/obras/entrega-chaves-2026-10-30.jpg" alt="Equipe do Grupo R&amp;S entregando as chaves da casa nova a uma família" width="900" height="1600" fetchpriority="high">
+          <figcaption><strong>Entrega de chaves</strong><span>Mais uma família na casa própria · out/2026</span></figcaption>
+        </figure>
       </div>
 
       <div class="hero-pillars">
@@ -279,8 +265,8 @@
     <!-- FAIXA ANIMADA DE SERVIÇOS -->
     <div class="marquee" aria-hidden="true">
       <div class="marquee-track">
-        <span>Casa própria</span><span>Processo documental</span><span>Alvará de construção</span><span>Cartório</span><span>Construção da casa</span><span>Portal do Cliente</span><span>Avaliação de imóveis</span><span>Projetos de engenharia</span>
-        <span>Casa própria</span><span>Processo documental</span><span>Alvará de construção</span><span>Cartório</span><span>Construção da casa</span><span>Portal do Cliente</span><span>Avaliação de imóveis</span><span>Projetos de engenharia</span>
+        <span>Casa própria</span><span>Processo documental</span><span>Alvará de construção</span><span>Cartório</span><span>Construção da casa</span><span>Portal do Cliente</span><span>Avaliação de imóveis</span><span>Gerência de obras</span>
+        <span>Casa própria</span><span>Processo documental</span><span>Alvará de construção</span><span>Cartório</span><span>Construção da casa</span><span>Portal do Cliente</span><span>Avaliação de imóveis</span><span>Gerência de obras</span>
       </div>
     </div>
 
@@ -355,19 +341,19 @@
       <div class="container">
         <div class="section-heading section-heading-row">
           <div>
-            <span class="eyebrow">Unidades de negócio</span>
-            <h2>Construção, projetos e avaliação de imóveis.</h2>
+            <span class="eyebrow">O que fazemos</span>
+            <h2>Construções · Avaliações de Imóveis · Gerência</h2>
           </div>
           <p>Cada unidade tem foco próprio, mas trabalha com os mesmos padrões de planejamento, documentação e comunicação com o cliente.</p>
         </div>
 
         <div class="service-grid">
           <article class="service-card">
-            <span class="service-number">01 / CONSTRUÇÃO</span>
+            <span class="service-number">01 / CONSTRUÇÕES</span>
             <div class="service-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6M9 10h.01M15 10h.01"/></svg>
             </div>
-            <h3><a href="construcao-civil-teresina.html">Construção civil</a></h3>
+            <h3><a href="construcao-civil-teresina.html">Construções</a></h3>
             <p>Construção de casas, do terreno à entrega das chaves, com cronograma, equipe própria e acompanhamento semanal.</p>
             <ul class="service-list">
               <li>Gestão de obra e cronograma</li>
@@ -378,26 +364,26 @@
           </article>
 
           <article class="service-card service-card-featured">
-            <span class="service-number">02 / PROJETOS</span>
+            <span class="service-number">02 / GERÊNCIA</span>
             <div class="service-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 8h8M8 12h8M8 16h4M2 8h2M2 16h2M20 8h2M20 16h2"/></svg>
             </div>
-            <h3><a href="projetos-de-engenharia-teresina.html">Projetos de engenharia</a></h3>
-            <p>Desenvolvimento de projetos e soluções técnicas que orientam decisões e preparam a execução com segurança.</p>
+            <h3><a href="projetos-de-engenharia-teresina.html">Gerência de obras</a></h3>
+            <p>Gerenciamento completo da obra: planejamento, projetos, cronograma, custos e equipe, com relatório de progresso para o cliente.</p>
             <ul class="service-list">
-              <li>Estudos de viabilidade</li>
+              <li>Planejamento, orçamento e cronograma</li>
               <li>Projetos técnicos e compatibilização</li>
-              <li>Orçamento e planejamento de obra</li>
+              <li>Diário de obra com fotos</li>
             </ul>
-            <div class="service-actions"><a class="service-link" href="#contato" data-service="Projetos de engenharia">Solicitar proposta <span>→</span></a><a class="service-more" href="projetos-de-engenharia-teresina.html">Saiba mais</a></div>
+            <div class="service-actions"><a class="service-link" href="#contato" data-service="Gerência de obra">Solicitar proposta <span>→</span></a><a class="service-more" href="projetos-de-engenharia-teresina.html">Saiba mais</a></div>
           </article>
 
           <article class="service-card">
-            <span class="service-number">03 / AVALIAÇÕES</span>
+            <span class="service-number">03 / AVALIAÇÕES DE IMÓVEIS</span>
             <div class="service-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7M5 10v10h14V10"/><circle cx="12" cy="14" r="3"/><path d="m14.2 16.2 2.3 2.3"/></svg>
             </div>
-            <h3><a href="#atuacao">Avaliação de imóveis</a></h3>
+            <h3><a href="#atuacao">Avaliações de imóveis</a></h3>
             <p>Laudos e avaliações de imóveis para compra, venda e financiamento no Piauí, no Ceará e no Maranhão.</p>
             <ul class="service-list">
               <li>Avaliação para financiamento</li>
@@ -504,6 +490,22 @@
       </div>
     </section>
 
+    <!-- DIÁRIO DE OBRA (progresso público, dados em data/diario.json) -->
+    <section class="section diary" id="diario">
+      <div class="container">
+        <div class="section-heading section-heading-row">
+          <div>
+            <span class="eyebrow">Construção da obra · Diário de progresso</span>
+            <h2>Acompanhe o dia a dia das nossas obras.</h2>
+          </div>
+          <p>Fotos e registros do canteiro, atualizados toda semana. Cliente com obra em andamento vê o diário da sua casa no <a href="portal-cliente.html">Portal do Cliente</a>.</p>
+        </div>
+        <ol class="diary-list" id="diaryList" aria-live="polite">
+          <li class="diary-empty">Carregando o diário de obra...</li>
+        </ol>
+      </div>
+    </section>
+
     <!-- PORTAL DO CLIENTE -->
     <section class="section portal-teaser" id="portal">
       <div class="container portal-teaser-grid">
@@ -541,8 +543,8 @@
         </div>
         <div class="portfolio-grid">
           <button class="portfolio-item" type="button" data-category="construcao" aria-label="Ampliar: construção civil">
-            <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1100&q=85" alt="Edifícios comerciais contemporâneos" loading="lazy">
-            <div class="portfolio-label"><span>Construção civil</span><strong>Espaços pensados para durar</strong></div>
+            <img src="assets/obras/entrega-chaves-2026-10-30.jpg" alt="Entrega de chaves de casa construída pelo Grupo R&amp;S" loading="lazy">
+            <div class="portfolio-label"><span>Entrega</span><strong>Mais uma família na casa própria</strong></div>
           </button>
           <button class="portfolio-item" type="button" data-category="projetos" aria-label="Ampliar: projetos">
             <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=800&q=85" alt="Estudo arquitetônico e projeto" loading="lazy">
@@ -553,7 +555,7 @@
             <div class="portfolio-label"><span>Construção</span><strong>Ambientes pensados para a família</strong></div>
           </button>
           <button class="portfolio-item" type="button" data-category="construcao" aria-label="Ampliar: execução">
-            <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=800&q=85" alt="Equipe trabalhando em canteiro de obras" loading="lazy">
+            <img src="assets/obras/canteiro-2026-11-10.jpg" alt="Equipe do Grupo R&amp;S no canteiro de obras" loading="lazy">
             <div class="portfolio-label"><span>Execução</span><strong>Organização no canteiro de obras</strong></div>
           </button>
           <button class="portfolio-item" type="button" data-category="projetos" aria-label="Ampliar: arquitetura">
@@ -561,7 +563,7 @@
             <div class="portfolio-label"><span>Arquitetura</span><strong>Funcionalidade e estética</strong></div>
           </button>
         </div>
-        <p class="portfolio-disclaimer">Imagens ilustrativas. Substitua por fotografias autorizadas das obras reais do Grupo RS.</p>
+        <p class="portfolio-disclaimer">Algumas imagens são ilustrativas.</p>
       </div>
     </section>
 
@@ -585,7 +587,7 @@
             <article class="rule rule-ok">
               <h3>O Grupo RS <b>sempre</b></h3>
               <ul>
-                <li>Atende apenas pelo WhatsApp oficial <strong class="js-official-number">+55 (86) 99968-9918</strong></li>
+                <li>Atende apenas pelo WhatsApp oficial informado no <a href="#rodape">fim desta página</a></li>
                 <li>Informa o <b>número de protocolo</b> que você recebeu ao enviar a solicitação pelo site</li>
                 <li>Formaliza propostas e contratos com o <b>CNPJ da empresa</b></li>
                 <li>Recebe pagamentos somente em conta de <b>pessoa jurídica</b> do Grupo RS</li>
@@ -617,55 +619,6 @@
       </div>
     </section>
 
-    <!-- FAQ -->
-    <section class="section faq" id="faq">
-      <div class="container faq-grid">
-        <div class="section-heading">
-          <span class="eyebrow">Dúvidas frequentes</span>
-          <h2>Perguntas comuns antes de começar.</h2>
-          <p>Não encontrou sua dúvida? Fale com nossa equipe pelo canal oficial.</p>
-        </div>
-        <div class="faq-list">
-          <details>
-            <summary>Como solicito um orçamento?</summary>
-            <p>Preencha o formulário de contato. Você confere os dados, recebe um número de protocolo e a mensagem é aberta no WhatsApp oficial para você enviar.</p>
-          </details>
-          <details>
-            <summary>Para que serve o número de protocolo?</summary>
-            <p>Ele identifica sua solicitação. Quando nossa equipe responder, ela informará o mesmo protocolo — assim você sabe que está falando com o Grupo RS de verdade.</p>
-          </details>
-          <details>
-            <summary>Onde o Grupo RS atua?</summary>
-            <p>Nossas obras ficam nas zonas Sul, Leste e Norte de Teresina. Avaliações de imóveis são feitas no Piauí, no Ceará e no Maranhão.</p>
-          </details>
-          <details>
-            <summary>Como acompanho a minha obra?</summary>
-            <p>Pelo <a href="portal-cliente.html">Portal do Cliente</a>. Com o código da obra e o seu CPF você vê a etapa atual, o andamento e as atualizações, que são publicadas toda semana. Pelo portal você também agenda visitas com a nossa equipe.</p>
-          </details>
-          <details>
-            <summary>Quanto tempo leva o processo até a casa pronta?</summary>
-            <p>Depende de cada etapa: processo documental, alvará de construção, cartório e construção. Mostramos o prazo estimado de cada uma na seção <a href="#etapas">Etapas</a> e atualizamos o andamento no Portal do Cliente.</p>
-          </details>
-          <details>
-            <summary>Quanto custa construir em Teresina?</summary>
-            <p>O valor depende do tipo de obra, da metragem, do padrão de acabamento e do terreno. Por isso fazemos um diagnóstico antes de apresentar o orçamento. Descreva seu projeto no formulário para receber uma proposta.</p>
-          </details>
-          <details>
-            <summary>O Grupo RS faz o projeto e a obra?</summary>
-            <p>Sim. Podemos desenvolver os projetos de engenharia e executar a obra com a mesma equipe, o que facilita a compatibilização e o controle de prazos e custos.</p>
-          </details>
-          <details>
-            <summary>Como sei que um pagamento é legítimo?</summary>
-            <p>Todo pagamento é previsto em proposta ou contrato com CNPJ do Grupo RS e feito para conta de pessoa jurídica da empresa. Em caso de dúvida, confirme pelo canal oficial antes de pagar.</p>
-          </details>
-          <details>
-            <summary>O site guarda meus dados?</summary>
-            <p>Não. O formulário não envia dados para servidores: ele apenas monta a mensagem que você mesmo envia pelo WhatsApp. Veja a <a href="privacidade.html">política de privacidade</a>.</p>
-          </details>
-        </div>
-      </div>
-    </section>
-
     <!-- CONTATO -->
     <section class="section contact" id="contato">
       <div class="container">
@@ -685,8 +638,8 @@
                 <div><strong>Atendimento</strong><span>Segunda a sexta, das 8h às 18h</span></div>
               </div>
               <div class="contact-detail">
-                <span class="contact-detail-icon" aria-hidden="true">✓</span>
-                <div><strong>WhatsApp oficial</strong><span class="js-official-number">+55 (86) 99968-9918</span></div>
+                <span class="contact-detail-icon" aria-hidden="true">⌂</span>
+                <div><strong>Escritório</strong><span><a href="#localizacao">R. Walfran Batista, 351 - São João</a></span></div>
               </div>
             </div>
           </div>
@@ -741,7 +694,7 @@
                     <option>Quero comprar minha casa</option>
                     <option>Construir no meu terreno</option>
                     <option>Avaliação de imóvel</option>
-                    <option>Projetos de engenharia</option>
+                    <option>Gerência de obra</option>
                   </select>
                 </div>
                 <div class="field field-full">
@@ -769,6 +722,86 @@
         </div>
       </div>
     </section>
+    <!-- LOCALIZAÇÃO -->
+    <section class="section location" id="localizacao">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Localização</span>
+          <h2>Venha nos visitar.</h2>
+          <p>Veja no mapa onde fica o escritório do Grupo R&amp;S e abra a rota direto no seu aplicativo.</p>
+        </div>
+        <div class="location-map">
+          <iframe title="Mapa: Grupo R&amp;S, R. Walfran Batista, 351 - São João, Teresina - PI" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen
+            src="https://maps.google.com/maps?q=R.%20Walfran%20Batista%2C%20351%20-%20S%C3%A3o%20Jo%C3%A3o%2C%20Teresina%20-%20PI%2C%2064046-470&amp;z=16&amp;output=embed"></iframe>
+          <div class="ride-card">
+            <ol class="ride-route">
+              <li class="ride-from"><small>Partida</small><strong>Sua localização</strong></li>
+              <li class="ride-to"><small>Destino</small><strong>Grupo R&amp;S</strong><span>R. Walfran Batista, 351 - São João<br>Teresina – PI · CEP 64046-470</span></li>
+            </ol>
+            <div class="ride-actions">
+              <a class="ride-btn ride-btn-uber" id="rideUber" href="#" target="_blank" rel="noopener noreferrer">Ir de Uber</a>
+              <a class="ride-btn" id="rideMaps" href="#" target="_blank" rel="noopener noreferrer">Google Maps</a>
+              <a class="ride-btn" id="rideWaze" href="#" target="_blank" rel="noopener noreferrer">Waze</a>
+            </div>
+            <p class="ride-hours">Atendimento de segunda a sexta, das 8h às 18h.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section faq" id="faq">
+      <div class="container faq-grid">
+        <div class="section-heading">
+          <span class="eyebrow">Dúvidas</span>
+          <h2>Perguntas comuns antes de começar.</h2>
+          <p>Não encontrou sua dúvida? Fale com nossa equipe pelo canal oficial.</p>
+        </div>
+        <div class="faq-list">
+          <details>
+            <summary>Como solicito um orçamento?</summary>
+            <p>Preencha o formulário de contato. Você confere os dados, recebe um número de protocolo e a mensagem é aberta no WhatsApp oficial para você enviar.</p>
+          </details>
+          <details>
+            <summary>Para que serve o número de protocolo?</summary>
+            <p>Ele identifica sua solicitação. Quando nossa equipe responder, ela informará o mesmo protocolo — assim você sabe que está falando com o Grupo RS de verdade.</p>
+          </details>
+          <details>
+            <summary>Onde o Grupo RS atua?</summary>
+            <p>Nossas obras ficam nas zonas Sul, Leste e Norte de Teresina. Avaliações de imóveis são feitas no Piauí, no Ceará e no Maranhão.</p>
+          </details>
+          <details>
+            <summary>Onde fica o escritório do Grupo R&amp;S?</summary>
+            <p>Na R. Walfran Batista, 351 - São João, Teresina – PI. Veja o mapa e a rota na seção <a href="#localizacao">Localização</a>.</p>
+          </details>
+          <details>
+            <summary>Como acompanho a minha obra?</summary>
+            <p>Pelo <a href="portal-cliente.html">Portal do Cliente</a>. Com o código da obra e o seu CPF você vê a etapa atual, o andamento e as atualizações, que são publicadas toda semana. Pelo portal você também agenda visitas com a nossa equipe.</p>
+          </details>
+          <details>
+            <summary>Quanto tempo leva o processo até a casa pronta?</summary>
+            <p>Depende de cada etapa: processo documental, alvará de construção, cartório e construção. Mostramos o prazo estimado de cada uma na seção <a href="#etapas">Etapas</a> e atualizamos o andamento no Portal do Cliente.</p>
+          </details>
+          <details>
+            <summary>Quanto custa construir em Teresina?</summary>
+            <p>O valor depende do tipo de obra, da metragem, do padrão de acabamento e do terreno. Por isso fazemos um diagnóstico antes de apresentar o orçamento. Descreva seu projeto no formulário para receber uma proposta.</p>
+          </details>
+          <details>
+            <summary>O Grupo RS faz o projeto e a obra?</summary>
+            <p>Sim. Podemos desenvolver os projetos de engenharia e executar a obra com a mesma equipe, o que facilita a compatibilização e o controle de prazos e custos.</p>
+          </details>
+          <details>
+            <summary>Como sei que um pagamento é legítimo?</summary>
+            <p>Todo pagamento é previsto em proposta ou contrato com CNPJ do Grupo RS e feito para conta de pessoa jurídica da empresa. Em caso de dúvida, confirme pelo canal oficial antes de pagar.</p>
+          </details>
+          <details>
+            <summary>O site guarda meus dados?</summary>
+            <p>Não. O formulário não envia dados para servidores: ele apenas monta a mensagem que você mesmo envia pelo WhatsApp. Veja a <a href="privacidade.html">política de privacidade</a>.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <!-- Confirmação antes de abrir o WhatsApp -->
@@ -794,18 +827,20 @@
     </div>
   </dialog>
 
-  <footer class="site-footer">
+  <footer class="site-footer" id="rodape">
     <div class="container footer-grid">
       <div class="footer-brand">
         <a class="brand" href="#inicio" aria-label="Grupo RS - início">
           <img class="brand-logo" src="assets/logo-grupo-rs-natal.png" alt="Grupo R&amp;S – Construindo Valor. Desenvolvendo Futuro." width="560" height="258">
         </a>
-        <p>Casa própria, construção e projetos em Teresina–PI. Avaliações de imóveis no PI, CE e MA.</p>
+        <p>Construções · Avaliações de Imóveis · Gerência. Teresina–PI, com avaliações no PI, CE e MA.</p>
       </div>
       <div>
         <h3>Serviços</h3>
         <a href="construcao-civil-teresina.html">Construção civil em Teresina</a>
-        <a href="projetos-de-engenharia-teresina.html">Projetos de engenharia</a>
+        <a href="projetos-de-engenharia-teresina.html">Gerência e projetos</a>
+        <a href="#diario">Diário de obra</a>
+        <a href="#localizacao">Localização</a>
         <a href="#atuacao">Área de atuação</a>
         <a href="portal-cliente.html">Portal do Cliente</a>
       </div>
@@ -817,7 +852,7 @@
       </div>
       <div>
         <h3>Canal oficial</h3>
-        <span class="js-official-number">+55 (86) 99968-9918</span>
+        <button class="footer-wa" id="whatsappCta" type="button" aria-label="Conversar com o Grupo R&amp;S pelo WhatsApp oficial"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.08 0C5.5 0 .14 5.35.14 11.94c0 2.1.55 4.15 1.6 5.96L.05 24l6.26-1.64a11.9 11.9 0 0 0 5.76 1.47h.01c6.58 0 11.94-5.36 11.94-11.94 0-3.19-1.24-6.19-3.5-8.41Zm-8.44 18.33h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.72.98.99-3.63-.23-.37a9.9 9.9 0 0 1-1.52-5.26c0-5.47 4.45-9.92 9.93-9.92a9.86 9.86 0 0 1 7.03 2.92 9.86 9.86 0 0 1 2.9 7.04c0 5.47-4.45 9.92-9.92 9.92Zm5.45-7.43c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.47-.89-.8-1.49-1.78-1.66-2.08-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.48-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.87 1.22 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.27.49 1.71.63.72.23 1.37.2 1.89.12.58-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg><span>WhatsApp <b class="js-official-number">+55 (86) 99968-9918</b></span></button>
         <span>Seg. a sex. · 8h às 18h</span>
         <span id="footerCnpj"></span>
       </div>
@@ -827,11 +862,6 @@
       <span>Teresina – Piauí</span>
     </div>
   </footer>
-
-  <button class="whatsapp-float" id="whatsappCta" type="button" aria-label="Conversar com o Grupo RS pelo WhatsApp oficial">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.08 0C5.5 0 .14 5.35.14 11.94c0 2.1.55 4.15 1.6 5.96L.05 24l6.26-1.64a11.9 11.9 0 0 0 5.76 1.47h.01c6.58 0 11.94-5.36 11.94-11.94 0-3.19-1.24-6.19-3.5-8.41Zm-8.44 18.33h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.72.98.99-3.63-.23-.37a9.9 9.9 0 0 1-1.52-5.26c0-5.47 4.45-9.92 9.93-9.92a9.86 9.86 0 0 1 7.03 2.92 9.86 9.86 0 0 1 2.9 7.04c0 5.47-4.45 9.92-9.92 9.92Zm5.45-7.43c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.47-.89-.8-1.49-1.78-1.66-2.08-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.48-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.87 1.22 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.27.49 1.71.63.72.23 1.37.2 1.89.12.58-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg>
-    <span>WhatsApp oficial</span>
-  </button>
 
   <noscript><p class="noscript">Ative o JavaScript para usar o formulário. WhatsApp oficial: +55 (86) 99968-9918.</p></noscript>
   <script src="js/script.js" defer></script>
