@@ -185,7 +185,7 @@ try {
   const requested = new URLSearchParams(window.location.search).get("servico");
   const serviceMap = {
     "Construção civil": "Construir no meu terreno",
-    "Projetos de engenharia": "Projetos de engenharia",
+    "Projetos de engenharia": "Gerência de obra",
     "Avaliação de imóvel": "Avaliação de imóvel"
   };
   if (requested && Object.prototype.hasOwnProperty.call(serviceMap, requested)) serviceSelect.value = serviceMap[requested];
@@ -332,6 +332,83 @@ if (puzzle) {
   };
   if (tick()) setInterval(tick, 30000);
 }
+
+/* =====================================================================
+   Diário de obra (data/diario.json)
+   ===================================================================== */
+const diaryList = document.getElementById("diaryList");
+if (diaryList) {
+  const fmtDate = iso => {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || "");
+    if (!m) return "";
+    const months = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+    return `${m[3]} ${months[Number(m[2]) - 1]} ${m[1]}`;
+  };
+  const safePhoto = src => (typeof src === "string" && /^assets\/[\w\-/.]+\.(?:jpe?g|png|webp)$/i.test(src) ? src : "");
+  const el = (tag, cls, text) => {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text) n.textContent = text;
+    return n;
+  };
+  fetch("data/diario.json", { cache: "no-store" })
+    .then(r => (r.ok ? r.json() : Promise.reject()))
+    .then(data => {
+      const items = (Array.isArray(data.entradas) ? data.entradas : [])
+        .slice().sort((a, b) => String(b.data).localeCompare(String(a.data))).slice(0, 9);
+      diaryList.replaceChildren();
+      if (!items.length) { diaryList.append(el("li", "diary-empty", "Em breve, as primeiras fotos das nossas obras.")); return; }
+      items.forEach(item => {
+        const li = el("li", "diary-item");
+        const photo = safePhoto(item.foto);
+        if (photo) {
+          const img = el("img");
+          img.src = photo;
+          img.alt = String(item.foto_alt || item.titulo || "Foto da obra");
+          img.loading = "lazy";
+          li.append(img);
+        }
+        const body = el("div", "diary-body");
+        const meta = el("div", "diary-meta");
+        meta.append(el("time", "", fmtDate(item.data)), el("span", "", String(item.obra || "")));
+        body.append(meta, el("h3", "", String(item.titulo || "")), el("p", "", String(item.texto || "")));
+        li.append(body);
+        diaryList.append(li);
+      });
+    })
+    .catch(() => { diaryList.replaceChildren(el("li", "diary-empty", "Não foi possível carregar o diário agora.")); });
+}
+
+/* =====================================================================
+   Localização: rotas no Uber, Google Maps e Waze
+   ---------------------------------------------------------------------
+   Para o Uber marcar o ponto exato, preencha LAT/LNG (pegue no Google
+   Maps: clique com o botão direito no local → copie as coordenadas).
+   ===================================================================== */
+const OFFICE = Object.freeze({
+  NAME: "Grupo R&S",
+  ADDRESS: "R. Walfran Batista, 351 - São João, Teresina - PI, 64046-470",
+  LAT: null,
+  LNG: null
+});
+(() => {
+  const uber = document.getElementById("rideUber");
+  if (!uber) return;
+  const q = encodeURIComponent(OFFICE.ADDRESS);
+  const hasCoords = Number.isFinite(OFFICE.LAT) && Number.isFinite(OFFICE.LNG);
+  const uberParams = new URLSearchParams({ action: "setPickup", pickup: "my_location" });
+  uberParams.set("dropoff[nickname]", OFFICE.NAME);
+  uberParams.set("dropoff[formatted_address]", OFFICE.ADDRESS);
+  if (hasCoords) {
+    uberParams.set("dropoff[latitude]", String(OFFICE.LAT));
+    uberParams.set("dropoff[longitude]", String(OFFICE.LNG));
+  }
+  uber.href = `https://m.uber.com/ul/?${uberParams.toString()}`;
+  document.getElementById("rideMaps").href = `https://www.google.com/maps/dir/?api=1&destination=${hasCoords ? `${OFFICE.LAT},${OFFICE.LNG}` : q}`;
+  document.getElementById("rideWaze").href = hasCoords
+    ? `https://waze.com/ul?ll=${OFFICE.LAT},${OFFICE.LNG}&navigate=yes`
+    : `https://waze.com/ul?q=${q}&navigate=yes`;
+})();
 
 /* =====================================================================
    Portfólio: filtros e ampliação
@@ -559,7 +636,7 @@ function validate(data) {
 
 const ALLOWED = {
   income: ["Até R$ 2.850", "De R$ 2.850 a R$ 4.700", "De R$ 4.700 a R$ 8.600", "De R$ 8.600 a R$ 12.000", "Acima de R$ 12.000"],
-  service: ["Quero comprar minha casa", "Construir no meu terreno", "Avaliação de imóvel", "Projetos de engenharia"]
+  service: ["Quero comprar minha casa", "Construir no meu terreno", "Avaliação de imóvel", "Gerência de obra"]
 };
 const pick = (value, list) => (list.includes(value) ? value : "");
 
@@ -700,7 +777,7 @@ if ("IntersectionObserver" in window && !reduceMotion) {
     });
   }, { threshold: 0.12 });
   document.body.classList.add("has-reveal");
-  document.querySelectorAll(".service-card, .step, .atuacao-card, .portal-features li, .about-copy, .about-visual, .rule, .verifier, .contact-panel, .portfolio-item, .faq-list, .area-list li, .commitment")
+  document.querySelectorAll(".service-card, .step, .ride-card, .atuacao-card, .portal-features li, .about-copy, .about-visual, .rule, .verifier, .contact-panel, .portfolio-item, .faq-list, .area-list li, .commitment")
     .forEach(target => {
       target.classList.add("reveal");
       revealObserver.observe(target);
