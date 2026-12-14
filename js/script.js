@@ -179,13 +179,47 @@ document.querySelectorAll(".service-link[data-service]").forEach(link => {
   link.addEventListener("click", () => { serviceSelect.value = link.dataset.service; });
 });
 
-// Vindo de uma página de serviço (index.html?servico=Reformas#contato): pré-seleciona o serviço.
-// Só aceita valores da lista branca do formulário.
+// Vindo de uma página de serviço (index.html?servico=Reformas#contato): pré-seleciona o interesse.
+// Só aceita valores da lista branca abaixo.
 try {
   const requested = new URLSearchParams(window.location.search).get("servico");
-  const allowedServices = ["Construção civil", "Projetos de engenharia", "Reformas"];
-  if (requested && allowedServices.includes(requested)) serviceSelect.value = requested;
+  const serviceMap = {
+    "Construção civil": "Construir no meu terreno",
+    "Projetos de engenharia": "Projetos de engenharia",
+    "Reformas": "Reforma"
+  };
+  if (requested && Object.prototype.hasOwnProperty.call(serviceMap, requested)) serviceSelect.value = serviceMap[requested];
 } catch { /* ignora */ }
+
+/* =====================================================================
+   Lançamento 21/12: contagem regressiva
+   ===================================================================== */
+const launchBox = document.getElementById("launchCountdown");
+if (launchBox) {
+  const launchAt = Date.parse(launchBox.dataset.launch);
+  const launchStatus = document.getElementById("launchStatus");
+  const units = {
+    days: launchBox.querySelector("[data-unit='days']"),
+    hours: launchBox.querySelector("[data-unit='hours']"),
+    minutes: launchBox.querySelector("[data-unit='minutes']")
+  };
+  const tick = () => {
+    const diff = launchAt - Date.now();
+    if (!Number.isFinite(launchAt) || diff <= 0) {
+      launchBox.classList.add("is-live");
+      launchStatus.textContent = "Os spoilers do novo projeto já começaram! Fique atento às atualizações.";
+      return false;
+    }
+    const totalMinutes = Math.floor(diff / 60000);
+    units.days.textContent = String(Math.floor(totalMinutes / 1440));
+    units.hours.textContent = String(Math.floor((totalMinutes % 1440) / 60)).padStart(2, "0");
+    units.minutes.textContent = String(totalMinutes % 60).padStart(2, "0");
+    return true;
+  };
+  if (tick()) {
+    const timer = setInterval(() => { if (!tick()) clearInterval(timer); }, 30000);
+  }
+}
 
 /* =====================================================================
    Portfólio: filtros e ampliação
@@ -264,6 +298,38 @@ function maskPhone(input) {
   if (d.length > 7) out = `(${d.slice(0, 2)}) ${d.slice(2, d.length - 4)}-${d.slice(-4)}`;
   input.value = out;
 }
+/* CPF: máscara e validação dos dígitos verificadores */
+function isValidCpf(value) {
+  const d = onlyDigits(value);
+  if (d.length !== 11 || /^(\d)\1{10}$/.test(d)) return false;
+  const check = len => {
+    let sum = 0;
+    for (let i = 0; i < len; i++) sum += Number(d[i]) * (len + 1 - i);
+    const rest = (sum * 10) % 11;
+    return rest === 10 ? 0 : rest;
+  };
+  return check(9) === Number(d[9]) && check(10) === Number(d[10]);
+}
+function formatCpf(value) {
+  const d = onlyDigits(value).slice(0, 11);
+  return d.replace(/^(\d{3})(\d)/, "$1.$2").replace(/^(\d{3})\.(\d{3})(\d)/, "$1.$2.$3").replace(/\.(\d{3})(\d{1,2})$/, ".$1-$2");
+}
+const cpfField = document.getElementById("cpf");
+cpfField.addEventListener("input", () => { cpfField.value = formatCpf(cpfField.value); });
+
+/** Data de nascimento (AAAA-MM-DD) → idade em anos, ou null se inválida. */
+function ageFrom(isoDate) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(isoDate || "");
+  if (!m) return null;
+  const birth = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+  if (birth.getMonth() !== Number(m[2]) - 1) return null;
+  const now = new Date();
+  let age = now.getFullYear() - birth.getFullYear();
+  if (now.getMonth() < birth.getMonth() || (now.getMonth() === birth.getMonth() && now.getDate() < birth.getDate())) age--;
+  return age;
+}
+const formatDateBr = iso => iso.split("-").reverse().join("/");
+
 ["phone", "verifyPhone"].forEach(id => {
   const el = document.getElementById(id);
   el.addEventListener("input", () => {
@@ -366,20 +432,22 @@ const EMAIL_PATTERN = /^[^\s@<>()[\]\\,;:"]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A
 function validate(data) {
   const errors = {};
   if (data.name.length < 3 || !/[A-Za-zÀ-ÿ]/.test(data.name)) errors.name = "Informe seu nome.";
+  if (!isValidCpf(data.cpf)) errors.cpf = "Informe um CPF válido.";
+  const age = ageFrom(data.birth);
+  if (age === null || age > 120) errors.birth = "Informe sua data de nascimento.";
+  else if (age < 18) errors.birth = "O pré-cadastro é para maiores de 18 anos.";
+  if (!data.income) errors.income = "Selecione a faixa de renda.";
   if (!normalizeBrPhone(data.phone)) errors.phone = "Informe um telefone válido com DDD.";
-  if (!EMAIL_PATTERN.test(data.email)) errors.email = "Informe um e-mail válido.";
-  if (data.city.length < 2) errors.city = "Informe a cidade da obra.";
-  if (!data.clientType) errors.clientType = "Selecione uma opção.";
-  if (!data.service) errors.service = "Selecione o serviço.";
-  if (data.message.length < 10) errors.message = "Descreva seu projeto com pelo menos 10 caracteres.";
+  if (data.city.length < 2) errors.city = "Informe a cidade ou o bairro.";
+  if (!data.service) errors.service = "Selecione uma opção.";
+  if (data.email && !EMAIL_PATTERN.test(data.email)) errors.email = "Informe um e-mail válido ou deixe em branco.";
   if (!data.consent) errors.consent = "É necessário concordar para continuar.";
   return errors;
 }
 
 const ALLOWED = {
-  clientType: ["Pessoa física", "Empresa", "Condomínio", "Instituição"],
-  service: ["Construção civil", "Projetos de engenharia", "Reformas", "Preciso de orientação"],
-  deadline: ["", "Imediatamente", "Em até 3 meses", "Entre 3 e 6 meses", "Ainda estou planejando"]
+  income: ["Até R$ 2.850", "De R$ 2.850 a R$ 4.700", "De R$ 4.700 a R$ 8.600", "De R$ 8.600 a R$ 12.000", "Acima de R$ 12.000"],
+  service: ["Quero comprar minha casa", "Construir no meu terreno", "Reforma", "Avaliação de imóvel", "Projetos de engenharia"]
 };
 const pick = (value, list) => (list.includes(value) ? value : "");
 
@@ -407,11 +475,12 @@ contactForm.addEventListener("submit", event => {
   // 3) Higienização + lista branca de opções
   const data = {
     name: sanitize(fd.get("name"), 80),
+    cpf: onlyDigits(fd.get("cpf")).slice(0, 11),
+    birth: String(fd.get("birth") || "").slice(0, 10),
+    income: pick(fd.get("income"), ALLOWED.income),
     phone: sanitize(fd.get("phone"), 20),
     city: sanitize(fd.get("city"), 60),
-    clientType: pick(fd.get("clientType"), ALLOWED.clientType),
     service: pick(fd.get("service"), ALLOWED.service),
-    deadline: pick(fd.get("deadline") || "", ALLOWED.deadline),
     message: sanitize(fd.get("message"), CONFIG.MAX_MESSAGE, { multiline: true }),
     consent: fd.get("consent") === "on",
     email: ""
@@ -421,7 +490,7 @@ contactForm.addEventListener("submit", event => {
 
   // 4) Validação
   const errors = validate(data);
-  ["name", "phone", "email", "city", "clientType", "service", "message", "consent"].forEach(id => setFieldError(id, errors[id] || ""));
+  ["name", "cpf", "birth", "income", "phone", "city", "service", "email", "consent"].forEach(id => setFieldError(id, errors[id] || ""));
   const firstError = Object.keys(errors)[0];
   if (firstError) {
     document.getElementById(firstError).focus();
@@ -437,18 +506,19 @@ contactForm.addEventListener("submit", event => {
   // 5) Mensagem com protocolo
   const protocol = generateProtocol();
   const lines = [
-    "Olá, Grupo RS! Gostaria de solicitar uma proposta.",
+    "Olá, Grupo RS! Quero fazer meu pré-cadastro.",
     `Protocolo do site: ${protocol}`,
     "",
     `Nome: ${data.name}`,
+    `CPF: ${formatCpf(data.cpf)}`,
+    `Data de nascimento: ${formatDateBr(data.birth)}`,
+    `Renda familiar: ${data.income}`,
     `Telefone: ${formatBrPhone(data.phone)}`,
-    `E-mail: ${data.email}`,
-    `Cidade da obra: ${data.city}`,
-    `Tipo de cliente: ${data.clientType}`,
-    `Serviço: ${data.service}`
+    `Cidade / bairro: ${data.city}`,
+    `Interesse: ${data.service}`
   ];
-  if (data.deadline) lines.push(`Início previsto: ${data.deadline}`);
-  lines.push("", `Descrição: ${data.message}`);
+  if (data.email) lines.push(`E-mail: ${data.email}`);
+  if (data.message) lines.push("", `Observações: ${data.message}`);
 
   askToOpenWhatsApp({
     text: lines.join("\n"),
@@ -457,7 +527,7 @@ contactForm.addEventListener("submit", event => {
       store.set("grs_last_submit", String(Date.now()));
       contactForm.reset();
       charCount.textContent = `0 / ${CONFIG.MAX_MESSAGE}`;
-      showFormMessage(`Solicitação preparada com o protocolo ${protocol}. Envie a mensagem no WhatsApp e guarde esse número: nossa equipe vai citá-lo na resposta.`);
+      showFormMessage(`Pré-cadastro preparado com o protocolo ${protocol}. Envie a mensagem no WhatsApp e guarde esse número: nossa equipe vai citá-lo na resposta.`);
       submitButton.disabled = true;
       setTimeout(() => { submitButton.disabled = false; }, CONFIG.COOLDOWN_SECONDS * 1000);
     }
@@ -518,7 +588,7 @@ if ("IntersectionObserver" in window && !reduceMotion) {
     });
   }, { threshold: 0.12 });
   document.body.classList.add("has-reveal");
-  document.querySelectorAll(".service-card, .segment, .step, .about-copy, .about-visual, .rule, .verifier, .contact-panel, .portfolio-item, .faq-list, .area-list li, .commitment")
+  document.querySelectorAll(".service-card, .step, .atuacao-card, .portal-features li, .about-copy, .about-visual, .rule, .verifier, .contact-panel, .portfolio-item, .faq-list, .area-list li, .commitment")
     .forEach(target => {
       target.classList.add("reveal");
       revealObserver.observe(target);

@@ -1,0 +1,45 @@
+{
+  "aviso_geral": "21/12: lançamento dos spoilers do nosso novo projeto. Fique atento às atualizações.",
+  "demo": {
+    "codigo": "RS-OB-DEMO",
+    "titulo": "Casa 2 quartos · Residencial exemplo",
+    "local": "Zona Sul · Teresina – PI",
+    "etapa_atual": 5,
+    "progresso_obra": 45,
+    "previsao_entrega": "junho de 2027",
+    "responsavel": "Equipe de atendimento Grupo RS",
+    "proxima_visita": "2026-12-18T09:00",
+    "atualizado_em": "2026-12-12",
+    "prazos": {
+      "1": "Concluído em 05/08/2026",
+      "2": "Concluído em 02/09/2026",
+      "3": "Alvará liberado em 20/10/2026",
+      "4": "Registrado em 04/11/2026",
+      "5": "Previsão: 4 a 8 meses"
+    },
+    "atualizacoes": [
+      { "data": "2026-11-13", "titulo": "Início da obra", "texto": "Limpeza do terreno, gabarito e marcação da casa concluídos." },
+      { "data": "2026-11-20", "titulo": "Fundação", "texto": "Escavação e concretagem das sapatas e da viga baldrame." },
+      { "data": "2026-11-27", "titulo": "Impermeabilização", "texto": "Viga baldrame impermeabilizada. Início da alvenaria na próxima semana." },
+      { "data": "2026-12-05", "titulo": "Alvenaria", "texto": "Paredes dos quartos e da sala levantadas até a altura das janelas." },
+      { "data": "2026-12-12", "titulo": "Alvenaria e vergas", "texto": "Alvenaria em 80%. Vergas e contravergas instaladas. Próxima etapa: laje." }
+    ]
+  },
+  "obras": {
+    "87c8b0f489bfd998320c8f03ea9670a42fc36e28cf0080cc611412d66cf827a4": {
+      "codigo": "RS-OB-TESTE",
+      "titulo": "Obra de teste (apague ao cadastrar clientes reais)",
+      "local": "Zona Leste · Teresina – PI",
+      "etapa_atual": 2,
+      "progresso_obra": 0,
+      "previsao_entrega": "",
+      "responsavel": "",
+      "proxima_visita": "",
+      "atualizado_em": "2026-12-14",
+      "prazos": { "2": "Em análise pelo setor jurídico" },
+      "atualizacoes": [
+        { "data": "2026-12-14", "titulo": "Documentação recebida", "texto": "Documentos em análise pelo setor jurídico." }
+      ]
+    }
+  }
+}

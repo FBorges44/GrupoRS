@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'none'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#0B1D32">
+  <title>Portal do Cliente | Grupo RS Engenharia Civil</title>
+  <meta name="description" content="Portal do Cliente Grupo RS: acompanhe a etapa do seu processo, o andamento da obra com atualização semanal e agende visitas com a nossa equipe.">
+  <link rel="canonical" href="https://fborges44.github.io/GrupoRS/portal-cliente.html">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/portal.css">
+</head>
+<body>
+  <div class="notice-bar" role="region" aria-label="Informação importante">
+    <div class="container notice-inner">
+      <span class="notice-tag">Informação importante</span>
+      <p><strong>Fique atento às atualizações:</strong> as informações da sua obra são atualizadas toda semana. O Grupo RS nunca pede senha ou pagamento pelo portal.</p>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Grupo RS - voltar ao início">
+        <span class="brand-mark">RS</span>
+        <span><span class="brand-name">GRUPO RS</span><span class="brand-subtitle">PORTAL DO CLIENTE</span></span>
+      </a>
+      <a class="button header-cta" href="index.html">← Voltar ao site</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="portal-hero">
+      <div class="container portal-hero-grid">
+        <div>
+          <span class="eyebrow">Portal do Cliente</span>
+          <h1>Acompanhe a sua obra.</h1>
+          <p>Digite o código da obra (está no seu contrato e na mensagem de boas-vindas) e o seu CPF. Você vê a etapa atual, o andamento da construção e as atualizações de cada semana.</p>
+        </div>
+        <form class="portal-login" id="portalLogin" novalidate>
+          <h2>Entrar</h2>
+          <div class="field">
+            <label for="obraCode">Código da obra</label>
+            <input id="obraCode" name="obraCode" type="text" maxlength="20" placeholder="RS-OB-0000" autocomplete="off" autocapitalize="characters" required>
+          </div>
+          <div class="field">
+            <label for="obraCpf">CPF do titular</label>
+            <input id="obraCpf" name="obraCpf" type="text" inputmode="numeric" maxlength="14" placeholder="000.000.000-00" autocomplete="off" required>
+          </div>
+          <button class="button button-dark" type="submit">Ver minha obra <span class="arrow">↗</span></button>
+          <button class="portal-demo-link" type="button" id="portalDemo">Ver uma demonstração</button>
+          <p class="portal-msg" id="portalMsg" role="alert" aria-live="assertive"></p>
+          <p class="portal-privacy">Seu CPF não sai do seu aparelho: ele é usado só para gerar uma chave de acesso protegida.</p>
+        </form>
+      </div>
+    </section>
+
+    <section class="section portal-panel" id="portalPanel" hidden>
+      <div class="container">
+        <div class="portal-head">
+          <div>
+            <span class="eyebrow" id="pnCode">Obra</span>
+            <h2 id="pnTitle">—</h2>
+            <p id="pnPlace"></p>
+          </div>
+          <div class="portal-updated">
+            <span>Última atualização</span>
+            <strong id="pnUpdated">—</strong>
+            <em id="pnUpdatedNote"></em>
+          </div>
+        </div>
+
+        <div class="portal-alert" id="pnAlert" hidden></div>
+
+        <h3 class="portal-subtitle">Etapas do processo</h3>
+        <ol class="portal-timeline" id="pnTimeline"></ol>
+
+        <div class="portal-cols">
+          <div class="portal-card">
+            <h3>Andamento da construção</h3>
+            <div class="portal-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="pnProgressBar"><span id="pnProgressFill"></span></div>
+            <p class="portal-progress-label"><strong id="pnProgress">0%</strong> concluído</p>
+            <p class="portal-meta" id="pnForecast"></p>
+          </div>
+          <div class="portal-card">
+            <h3>Agenda com a nossa equipe</h3>
+            <p class="portal-meta" id="pnResponsible"></p>
+            <p class="portal-meta" id="pnNextVisit"></p>
+            <form class="portal-schedule" id="scheduleForm" novalidate>
+              <div class="field">
+                <label for="scDate">Data preferida</label>
+                <input id="scDate" name="scDate" type="date" required>
+              </div>
+              <div class="field">
+                <label for="scPeriod">Período</label>
+                <select id="scPeriod" name="scPeriod" required>
+                  <option>Manhã (8h às 12h)</option>
+                  <option>Tarde (14h às 18h)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="scReason">Motivo</label>
+                <select id="scReason" name="scReason" required>
+                  <option>Visita à obra</option>
+                  <option>Entrega de documentos</option>
+                  <option>Assinatura no cartório</option>
+                  <option>Tirar dúvidas</option>
+                </select>
+              </div>
+              <button class="button button-wa" type="submit">Pedir agendamento pelo WhatsApp <span class="arrow">↗</span></button>
+              <p class="portal-msg" id="scheduleMsg" role="status" aria-live="polite"></p>
+            </form>
+            <p class="portal-privacy">A funcionária responsável confirma o horário com você pelo WhatsApp oficial.</p>
+          </div>
+        </div>
+
+        <h3 class="portal-subtitle">Atualizações semanais</h3>
+        <ol class="portal-updates" id="pnUpdates"></ol>
+
+        <button class="button button-light portal-logout" type="button" id="portalLogout">Sair</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom">
+      <span>© Grupo RS Engenharia Civil. Todos os direitos reservados.</span>
+      <span><a href="privacidade.html">Política de privacidade</a> · WhatsApp oficial: <span class="js-official-number">+55 (86) 99968-9918</span></span>
+    </div>
+  </footer>
+
+  <script src="js/portal.js" defer></script>
+</body>
+</html>
