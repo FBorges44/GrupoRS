@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /portal-acesso.html
 
 Sitemap: https://fborges44.github.io/GrupoRS/sitemap.xml

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'self'; object-src 'none'">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Gerar acesso ao Portal | Equipe Grupo RS</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/portal.css">
+</head>
+<body>
+  <main class="section">
+    <div class="container access-tool">
+      <span class="eyebrow">Uso interno · Equipe Grupo RS</span>
+      <h1 class="portal-subtitle" style="font-size:2rem;margin-top:12px">Gerar acesso ao Portal do Cliente</h1>
+      <p>Digite o código da obra e o CPF do titular. A página gera a chave e o modelo para colar em <code>data/obras.json</code>. Nada é enviado para a internet.</p>
+      <form id="accessForm" novalidate>
+        <div class="field"><label for="acCode">Código da obra</label><input id="acCode" type="text" maxlength="20" placeholder="RS-OB-0001" autocomplete="off"></div>
+        <div class="field"><label for="acCpf">CPF do titular</label><input id="acCpf" type="text" inputmode="numeric" maxlength="14" placeholder="000.000.000-00" autocomplete="off"></div>
+        <button class="button button-dark" type="submit">Gerar chave</button>
+      </form>
+      <pre id="acOutput" aria-live="polite">A chave aparecerá aqui.</pre>
+      <ol>
+        <li>Crie um código para a obra (ex.: RS-OB-0001) e informe ao cliente junto com o link do portal.</li>
+        <li>Gere a chave aqui e cole o bloco dentro de <code>"obras"</code> em <code>data/obras.json</code>.</li>
+        <li>Toda semana: atualize <code>atualizado_em</code>, <code>etapa_atual</code>, <code>progresso_obra</code> e adicione um item em <code>atualizacoes</code>.</li>
+        <li>Não coloque nome completo, CPF, telefone ou endereço exato do cliente no arquivo: ele é público.</li>
+      </ol>
+    </div>
+  </main>
+  <script src="js/portal-acesso.js" defer></script>
+</body>
+</html>

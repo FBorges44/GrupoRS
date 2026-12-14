@@ -10,8 +10,8 @@
   <meta name="theme-color" content="#0B1D32">
 
   <!-- SEO: troque SITE_URL (https://fborges44.github.io/GrupoRS/) aqui, nos JSON-LD, no sitemap.xml e no robots.txt se usar domínio próprio -->
-  <title>Construtora em Teresina-PI | Grupo RS Engenharia Civil</title>
-  <meta name="description" content="Grupo RS: construtora e engenharia civil em Teresina-PI. Construção de casas e obras comerciais, projetos de engenharia e reformas. Peça seu orçamento.">
+  <title>Casa própria em Teresina-PI | Grupo RS Engenharia Civil</title>
+  <meta name="description" content="Grupo RS: construtora em Teresina-PI. Casa própria com acompanhamento do processo documental, alvará, cartório e obra. Portal do Cliente com atualização semanal. Faça seu pré-cadastro.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://fborges44.github.io/GrupoRS/">
   <meta name="geo.region" content="BR-PI">
@@ -20,8 +20,8 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:site_name" content="Grupo RS Engenharia Civil">
-  <meta property="og:title" content="Construtora em Teresina-PI | Grupo RS Engenharia Civil">
-  <meta property="og:description" content="Construção civil, projetos de engenharia e reformas em Teresina e região, com atendimento seguro e protocolo em cada solicitação.">
+  <meta property="og:title" content="Casa própria em Teresina-PI | Grupo RS Engenharia Civil">
+  <meta property="og:description" content="Sua casa própria com segurança em cada etapa: documentação, alvará, cartório e construção. Lançamento do novo projeto em 21/12.">
   <meta property="og:url" content="https://fborges44.github.io/GrupoRS/">
   <meta property="og:image" content="https://fborges44.github.io/GrupoRS/assets/og-image.png">
   <meta property="og:image:width" content="1200">
@@ -57,7 +57,9 @@
         },
         "areaServed": [
           { "@type": "City", "name": "Teresina" },
-          { "@type": "City", "name": "Timon" }
+          { "@type": "State", "name": "Piauí" },
+          { "@type": "State", "name": "Ceará" },
+          { "@type": "State", "name": "Maranhão" }
         ],
         "openingHoursSpecification": [{
           "@type": "OpeningHoursSpecification",
@@ -109,10 +111,26 @@
     },
     {
       "@type": "Question",
-      "name": "Vocês atendem fora de Teresina?",
+      "name": "Onde o Grupo RS atua?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Sim. Atendemos todas as zonas de Teresina e também Timon (MA). Para outras cidades da região, informe a cidade da obra no formulário para avaliarmos a demanda."
+        "text": "Nossas obras ficam nas zonas Sul, Leste e Norte de Teresina. Avaliações de imóveis são feitas no Piauí, no Ceará e no Maranhão."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Como acompanho a minha obra?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pelo Portal do Cliente. Com o código da obra e o seu CPF você vê a etapa atual, o andamento e as atualizações, que são publicadas toda semana. Pelo portal você também agenda visitas com a nossa equipe."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quanto tempo leva o processo até a casa pronta?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Depende de cada etapa: processo documental, alvará de construção, cartório e construção. Mostramos o prazo estimado de cada uma na seção Etapas e atualizamos o andamento no Portal do Cliente."
       }
     },
     {
@@ -161,12 +179,21 @@
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
+  <!-- Informação importante (lançamento) -->
+  <div class="notice-bar" role="region" aria-label="Informação importante">
+    <div class="container notice-inner">
+      <span class="notice-tag">Informação importante</span>
+      <p><strong>21/12: lançamento dos spoilers do nosso novo projeto.</strong> Fique atento às atualizações aqui no site e no WhatsApp oficial.</p>
+      <a class="notice-link" href="#lancamento">Saiba mais →</a>
+    </div>
+  </div>
+
   <!-- Barra superior institucional -->
   <div class="topbar">
     <div class="container topbar-inner">
       <span class="topbar-item">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
-        Teresina – PI e região
+        Teresina – PI · Zonas Sul, Leste e Norte
       </span>
       <span class="topbar-item topbar-hide-sm">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
@@ -195,13 +222,13 @@
 
       <nav class="main-nav" id="mainNav" aria-label="Navegação principal">
         <a href="#grupo">O Grupo</a>
-        <a href="#unidades">Unidades</a>
-        <a href="#areas">Áreas</a>
-        <a href="#processo">Processo</a>
+        <a href="#atuacao">Atuação</a>
+        <a href="#etapas">Etapas</a>
+        <a href="#portal">Portal do Cliente</a>
         <a href="#portfolio">Portfólio</a>
         <a href="#seguranca">Segurança</a>
         <a href="#faq">Dúvidas</a>
-        <a class="button header-cta" href="#contato">Solicitar orçamento <span class="arrow">↗</span></a>
+        <a class="button header-cta" href="#contato">Fazer pré-cadastro <span class="arrow">↗</span></a>
       </nav>
     </div>
   </header>
@@ -211,16 +238,16 @@
     <section class="hero" id="inicio">
       <div class="container hero-inner">
         <div class="hero-copy">
-          <span class="eyebrow hero-anim">Construtora e engenharia civil em Teresina – PI</span>
-          <h1 class="hero-anim">Engenharia que sustenta <span class="hero-highlight">grandes decisões.</span></h1>
+          <span class="eyebrow hero-anim">Construtora em Teresina – PI</span>
+          <h1 class="hero-anim">Sua casa própria com <span class="hero-highlight">segurança em cada etapa.</span></h1>
           <p class="hero-anim">
-            O Grupo RS é uma construtora e empresa de engenharia civil em Teresina que integra
-            construção, projetos de engenharia e reformas — com planejamento técnico,
-            governança nas etapas e atendimento seguro do primeiro contato à entrega.
+            O Grupo RS cuida de tudo para você: documentação, alvará de construção,
+            cartório e a construção da sua casa. E você acompanha cada passo da obra
+            pelo Portal do Cliente, com atualizações toda semana.
           </p>
           <div class="hero-actions hero-anim">
-            <a class="button" href="#contato">Solicitar orçamento <span class="arrow">↗</span></a>
-            <a class="button button-outline" href="#unidades">Conheça as unidades</a>
+            <a class="button" href="#contato">Fazer pré-cadastro <span class="arrow">↗</span></a>
+            <a class="button button-outline" href="portal-cliente.html">Acompanhar minha obra</a>
           </div>
         </div>
 
@@ -245,10 +272,10 @@
 
       <div class="hero-pillars">
         <div class="container pillars-grid">
-          <div class="pillar"><strong data-count="3">3</strong><span>frentes integradas: construção, projetos e reformas</span></div>
-          <div class="pillar"><strong data-count="1">1</strong><span>equipe técnica acompanhando do projeto à entrega</span></div>
-          <div class="pillar"><strong data-count="4">4</strong><span>etapas claras de trabalho, com acompanhamento contínuo</span></div>
-          <div class="pillar"><strong>PI</strong><span>atuação em Teresina e municípios da região</span></div>
+          <div class="pillar"><strong data-count="5">5</strong><span>etapas claras, do processo documental à entrega das chaves</span></div>
+          <div class="pillar"><strong>1x</strong><span>por semana: atualização da sua obra no Portal do Cliente</span></div>
+          <div class="pillar"><strong data-count="3">3</strong><span>zonas de Teresina com obras: Sul, Leste e Norte</span></div>
+          <div class="pillar"><strong>PI·CE·MA</strong><span>estados onde fazemos avaliações de imóveis</span></div>
         </div>
       </div>
     </section>
@@ -256,10 +283,28 @@
     <!-- FAIXA ANIMADA DE SERVIÇOS -->
     <div class="marquee" aria-hidden="true">
       <div class="marquee-track">
-        <span>Construção civil</span><span>Projetos de engenharia</span><span>Reformas</span><span>Retrofit</span><span>Obras comerciais</span><span>Construção de casas</span><span>Gestão de obras</span><span>Orçamento de obra</span>
-        <span>Construção civil</span><span>Projetos de engenharia</span><span>Reformas</span><span>Retrofit</span><span>Obras comerciais</span><span>Construção de casas</span><span>Gestão de obras</span><span>Orçamento de obra</span>
+        <span>Casa própria</span><span>Processo documental</span><span>Alvará de construção</span><span>Cartório</span><span>Construção da casa</span><span>Portal do Cliente</span><span>Avaliação de imóveis</span><span>Reformas</span>
+        <span>Casa própria</span><span>Processo documental</span><span>Alvará de construção</span><span>Cartório</span><span>Construção da casa</span><span>Portal do Cliente</span><span>Avaliação de imóveis</span><span>Reformas</span>
       </div>
     </div>
+
+    <!-- LANÇAMENTO 21/12 -->
+    <section class="launch" id="lancamento">
+      <div class="container launch-inner">
+        <div class="launch-copy">
+          <span class="eyebrow">Novo projeto · 21/12</span>
+          <h2>Vem aí o novo projeto do Grupo RS.</h2>
+          <p>No dia <strong>21 de dezembro</strong> começamos a revelar os primeiros spoilers do nosso novo empreendimento. Faça seu pré-cadastro para ser avisado primeiro e fique atento às atualizações.</p>
+          <a class="button" href="#contato">Quero ser avisado <span class="arrow">↗</span></a>
+        </div>
+        <div class="launch-countdown" id="launchCountdown" data-launch="2026-12-21T00:00:00-03:00" aria-live="polite">
+          <div><strong data-unit="days">--</strong><span>dias</span></div>
+          <div><strong data-unit="hours">--</strong><span>horas</span></div>
+          <div><strong data-unit="minutes">--</strong><span>min</span></div>
+          <p class="launch-status" id="launchStatus">Contagem para o lançamento dos spoilers</p>
+        </div>
+      </div>
+    </section>
 
     <!-- O GRUPO -->
     <section class="section" id="grupo">
@@ -273,21 +318,21 @@
         </div>
         <div class="about-copy">
           <span class="eyebrow">O Grupo</span>
-          <h2>Uma empresa de engenharia civil em Teresina estruturada para obras de todos os portes.</h2>
+          <h2>Do primeiro documento à chave na mão, com quem entende de obra.</h2>
           <p>
-            O Grupo RS atua em Teresina–PI integrando construção civil, projetos de engenharia
-            e reformas. Essa integração permite que cada demanda seja analisada de ponta a ponta:
-            da viabilidade técnica ao acabamento.
+            O Grupo RS é uma construtora de Teresina–PI focada em quem quer conquistar a casa própria.
+            Cuidamos do processo documental, da parte jurídica e da obra com a mesma equipe,
+            e seguimos crescendo rumo a projetos de alto padrão, com o mesmo cuidado técnico.
           </p>
 
           <div class="mvv">
             <article>
               <h3>Missão</h3>
-              <p>Entregar soluções de engenharia seguras, bem planejadas e alinhadas aos objetivos de cada cliente.</p>
+              <p>Tornar o sonho da casa própria simples, seguro e transparente para cada família.</p>
             </article>
             <article>
               <h3>Visão</h3>
-              <p>Ser referência em engenharia civil no Piauí pela qualidade técnica e pela confiança no relacionamento.</p>
+              <p>Ser referência em habitação no Piauí, da casa econômica ao alto padrão.</p>
             </article>
             <article>
               <h3>Valores</h3>
@@ -305,7 +350,7 @@
         <div class="section-heading section-heading-row">
           <div>
             <span class="eyebrow">Unidades de negócio</span>
-            <h2>Construção civil, projetos e reformas em Teresina.</h2>
+            <h2>Construção, projetos e reformas para a sua casa.</h2>
           </div>
           <p>Cada unidade tem foco próprio, mas trabalha com os mesmos padrões de planejamento, documentação e comunicação com o cliente.</p>
         </div>
@@ -317,13 +362,13 @@
               <svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6M9 10h.01M15 10h.01"/></svg>
             </div>
             <h3><a href="construcao-civil-teresina.html">Construção civil</a></h3>
-            <p>Planejamento e execução de obras residenciais, comerciais e corporativas, com gestão de cronograma e equipe.</p>
+            <p>Construção de casas, do terreno à entrega das chaves, com cronograma, equipe própria e acompanhamento semanal.</p>
             <ul class="service-list">
               <li>Gestão de obra e cronograma</li>
               <li>Controle de materiais e fornecedores</li>
-              <li>Relatórios de andamento</li>
+              <li>Atualização semanal no Portal do Cliente</li>
             </ul>
-            <div class="service-actions"><a class="service-link" href="#contato" data-service="Construção civil">Solicitar proposta <span>→</span></a><a class="service-more" href="construcao-civil-teresina.html">Saiba mais</a></div>
+            <div class="service-actions"><a class="service-link" href="#contato" data-service="Construir no meu terreno">Solicitar proposta <span>→</span></a><a class="service-more" href="construcao-civil-teresina.html">Saiba mais</a></div>
           </article>
 
           <article class="service-card service-card-featured">
@@ -353,100 +398,124 @@
               <li>Adequação de espaços corporativos</li>
               <li>Retrofit e modernização</li>
             </ul>
-            <div class="service-actions"><a class="service-link" href="#contato" data-service="Reformas">Solicitar proposta <span>→</span></a><a class="service-more" href="reformas-em-teresina.html">Saiba mais</a></div>
+            <div class="service-actions"><a class="service-link" href="#contato" data-service="Reforma">Solicitar proposta <span>→</span></a><a class="service-more" href="reformas-em-teresina.html">Saiba mais</a></div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- SEGMENTOS -->
-    <section class="section segments" id="segmentos">
-      <div class="container">
-        <div class="section-heading">
-          <span class="eyebrow">Segmentos atendidos</span>
-          <h2>Soluções para pessoas, empresas e instituições.</h2>
-        </div>
-        <div class="segment-grid">
-          <article class="segment">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7M5 10v10h14V10M10 20v-5h4v5"/></svg>
-            <h3>Residencial</h3>
-            <p>Casas, condomínios e reformas de unidades residenciais.</p>
-          </article>
-          <article class="segment">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5l8-2v18M12 8h8v13M7 8h2M7 12h2M7 16h2M15 12h2M15 16h2M2 21h20"/></svg>
-            <h3>Comercial</h3>
-            <p>Lojas, salas comerciais, clínicas e pontos de atendimento.</p>
-          </article>
-          <article class="segment">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M6 21V10h4v11M14 21V4h4v17M10 14h4"/></svg>
-            <h3>Corporativo</h3>
-            <p>Escritórios, sedes e adequação de espaços de empresas.</p>
-          </article>
-          <article class="segment">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M4 21V11l5-3v13M9 21V8l6-4v17M15 21V10l5 2v9"/></svg>
-            <h3>Industrial e logístico</h3>
-            <p>Galpões, áreas operacionais e infraestrutura de apoio.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ÁREAS ATENDIDAS (SEO local) -->
-    <section class="section areas" id="areas">
+    <!-- ÁREA DE ATUAÇÃO -->
+    <section class="section areas" id="atuacao">
       <div class="container areas-grid">
         <div class="section-heading">
-          <span class="eyebrow">Áreas atendidas</span>
-          <h2>Obras em todas as zonas de Teresina e na região.</h2>
-          <p>Atendemos construção, projetos e reformas em Teresina e em Timon (MA). Para outras cidades da região, informe o local da obra no formulário e avaliamos a demanda.</p>
+          <span class="eyebrow">Área de atuação</span>
+          <h2>Onde o Grupo RS está presente.</h2>
+          <p>Nossas obras ficam em Teresina, nas zonas Sul, Leste e Norte. As avaliações de imóveis atendem três estados do Nordeste.</p>
         </div>
-        <ul class="area-list">
-          <li><strong>Zona Leste</strong><span>Teresina – PI</span></li>
-          <li><strong>Zona Sul</strong><span>Teresina – PI</span></li>
-          <li><strong>Zona Norte</strong><span>Teresina – PI</span></li>
-          <li><strong>Zona Sudeste</strong><span>Teresina – PI</span></li>
-          <li><strong>Centro</strong><span>Teresina – PI</span></li>
-          <li><strong>Timon</strong><span>Maranhão</span></li>
-        </ul>
+        <div class="atuacao">
+          <article class="atuacao-card">
+            <span class="atuacao-label">Obras</span>
+            <h3>Teresina – PI</h3>
+            <ul class="area-list">
+              <li><strong>Zona Sul</strong><span>Teresina – PI</span></li>
+              <li><strong>Zona Leste</strong><span>Teresina – PI</span></li>
+              <li><strong>Zona Norte</strong><span>Teresina – PI</span></li>
+            </ul>
+          </article>
+          <article class="atuacao-card">
+            <span class="atuacao-label">Avaliações de imóveis</span>
+            <h3>Piauí, Ceará e Maranhão</h3>
+            <ul class="area-list">
+              <li><strong>PI</strong><span>Piauí</span></li>
+              <li><strong>CE</strong><span>Ceará</span></li>
+              <li><strong>MA</strong><span>Maranhão</span></li>
+            </ul>
+          </article>
+        </div>
       </div>
     </section>
 
-    <!-- PROCESSO -->
-    <section class="section approach" id="processo">
+    <!-- ETAPAS DO PROCESSO -->
+    <section class="section approach" id="etapas">
       <div class="container">
         <div class="section-heading">
-          <span class="eyebrow">Como trabalhamos</span>
-          <h2>Governança clara, do primeiro contato à entrega.</h2>
-          <p>Etapas definidas, documentação organizada e comunicação transparente em todo o desenvolvimento.</p>
+          <span class="eyebrow">Processo · Etapas</span>
+          <h2>Do pré-cadastro à entrega das chaves.</h2>
+          <p>Cada etapa tem um prazo estimado. Nosso setor jurídico cuida da parte documental e você acompanha tudo pelo Portal do Cliente.</p>
         </div>
-        <ol class="steps">
+
+        <h3 class="steps-group">Processo documental</h3>
+        <ol class="steps steps-docs">
           <li class="step">
             <div class="step-number">01</div>
-            <h3>Diagnóstico</h3>
-            <p>Entendemos a necessidade, o espaço, o orçamento e os objetivos do cliente.</p>
+            <h3>Pré-cadastro</h3>
+            <p>Você informa nome, CPF, data de nascimento e renda. Com isso iniciamos a análise do seu perfil.</p>
+            <span class="step-time">Prazo estimado: até 7 dias</span>
           </li>
           <li class="step">
             <div class="step-number">02</div>
-            <h3>Proposta técnica</h3>
-            <p>Escopo, prazos e valores formalizados em proposta e contrato com CNPJ do Grupo RS.</p>
+            <h3>Documentação e jurídico</h3>
+            <p>Nosso setor jurídico reúne e confere os documentos necessários para adquirir o imóvel.</p>
+            <span class="step-time">Prazo estimado: 15 a 30 dias</span>
           </li>
           <li class="step">
             <div class="step-number">03</div>
-            <h3>Execução</h3>
-            <p>Obra ou projeto conduzido com responsável técnico, cronograma e controle de qualidade.</p>
+            <h3>Alvará de construção</h3>
+            <p>Damos entrada e acompanhamos o alvará na prefeitura até a liberação da obra.</p>
+            <span class="step-time">Prazo estimado: 30 a 60 dias</span>
           </li>
           <li class="step">
             <div class="step-number">04</div>
-            <h3>Entrega e suporte</h3>
-            <p>Vistoria final, entrega documentada e canal aberto para o pós-obra.</p>
+            <h3>Cartório</h3>
+            <p>Registro do contrato e da documentação do imóvel em cartório.</p>
+            <span class="step-time">Prazo estimado: 15 a 30 dias</span>
           </li>
         </ol>
 
+        <h3 class="steps-group">Construção da casa</h3>
+        <ol class="steps steps-build" start="5">
+          <li class="step">
+            <div class="step-number">05</div>
+            <h3>Construção</h3>
+            <p>Obra com responsável técnico, cronograma e atualização semanal das informações no Portal do Cliente.</p>
+            <span class="step-time">Prazo estimado: 4 a 8 meses</span>
+          </li>
+          <li class="step">
+            <div class="step-number">06</div>
+            <h3>Entrega das chaves</h3>
+            <p>Vistoria final com você, entrega documentada e canal aberto para o pós-obra.</p>
+            <span class="step-time">Agendada com a nossa equipe</span>
+          </li>
+        </ol>
+        <p class="steps-note">Prazos estimados. Podem variar conforme banco, prefeitura e cartório. O prazo da sua obra é atualizado no Portal do Cliente.</p>
+
         <div class="commitments">
-          <div class="commitment"><span class="check">✓</span>Responsabilidade técnica em todas as etapas</div>
+          <div class="commitment"><span class="check">✓</span>Atualização semanal das informações da obra</div>
+          <div class="commitment"><span class="check">✓</span>Agenda direta com a nossa equipe para confirmar visitas</div>
+          <div class="commitment"><span class="check">✓</span>Setor jurídico cuidando do processo documental</div>
           <div class="commitment"><span class="check">✓</span>Contratos e notas fiscais em nome da empresa</div>
-          <div class="commitment"><span class="check">✓</span>Segurança do trabalho no canteiro</div>
-          <div class="commitment"><span class="check">✓</span>Relatórios de andamento ao cliente</div>
         </div>
+      </div>
+    </section>
+
+    <!-- PORTAL DO CLIENTE -->
+    <section class="section portal-teaser" id="portal">
+      <div class="container portal-teaser-grid">
+        <div class="section-heading">
+          <span class="eyebrow">Portal do Cliente</span>
+          <h2>Acompanhe a sua obra de onde estiver.</h2>
+          <p>Com o código da obra e o seu CPF você vê em que etapa está o seu processo, o andamento da construção e as novidades de cada semana.</p>
+          <div class="hero-actions">
+            <a class="button button-dark" href="portal-cliente.html">Acessar o Portal <span class="arrow">↗</span></a>
+            <a class="button button-light" href="portal-cliente.html#demo">Ver demonstração</a>
+          </div>
+        </div>
+        <ul class="portal-features">
+          <li><strong>Etapa atual</strong><span>Documentação, alvará, cartório, construção ou entrega: você sabe onde está e quanto falta.</span></li>
+          <li><strong>Atualização semanal</strong><span>Toda semana nossa equipe publica o que foi feito na sua obra.</span></li>
+          <li><strong>Agenda direta</strong><span>Agende visitas e assinaturas com a funcionária responsável, que confirma o horário com você.</span></li>
+          <li><strong>Fique atento</strong><span>Avisos importantes sobre a sua obra e sobre o novo projeto aparecem primeiro no Portal.</span></li>
+        </ul>
       </div>
     </section>
 
@@ -456,7 +525,7 @@
         <div class="section-heading section-heading-row">
           <div>
             <span class="eyebrow">Portfólio</span>
-            <h2>Referências dos nossos segmentos.</h2>
+            <h2>Referências do nosso trabalho.</h2>
           </div>
           <div class="portfolio-filters" role="group" aria-label="Filtrar portfólio">
             <button class="portfolio-filter is-active" type="button" data-filter="all" aria-pressed="true">Todos</button>
@@ -561,8 +630,16 @@
             <p>Ele identifica sua solicitação. Quando nossa equipe responder, ela informará o mesmo protocolo — assim você sabe que está falando com o Grupo RS de verdade.</p>
           </details>
           <details>
-            <summary>Vocês atendem fora de Teresina?</summary>
-            <p>Sim. Atendemos todas as zonas de Teresina e também Timon (MA). Para outras cidades da região, informe a cidade da obra no formulário para avaliarmos a demanda.</p>
+            <summary>Onde o Grupo RS atua?</summary>
+            <p>Nossas obras ficam nas zonas Sul, Leste e Norte de Teresina. Avaliações de imóveis são feitas no Piauí, no Ceará e no Maranhão.</p>
+          </details>
+          <details>
+            <summary>Como acompanho a minha obra?</summary>
+            <p>Pelo <a href="portal-cliente.html">Portal do Cliente</a>. Com o código da obra e o seu CPF você vê a etapa atual, o andamento e as atualizações, que são publicadas toda semana. Pelo portal você também agenda visitas com a nossa equipe.</p>
+          </details>
+          <details>
+            <summary>Quanto tempo leva o processo até a casa pronta?</summary>
+            <p>Depende de cada etapa: processo documental, alvará de construção, cartório e construção. Mostramos o prazo estimado de cada uma na seção <a href="#etapas">Etapas</a> e atualizamos o andamento no Portal do Cliente.</p>
           </details>
           <details>
             <summary>Quanto custa construir ou reformar em Teresina?</summary>
@@ -590,13 +667,13 @@
         <div class="contact-panel">
           <div class="contact-intro">
             <span class="eyebrow">Vamos conversar</span>
-            <h2>Seu próximo projeto começa com uma conversa segura.</h2>
-            <p>Envie as informações iniciais. Você receberá um protocolo para acompanhar sua solicitação.</p>
+            <h2>Comece agora o caminho até a sua casa.</h2>
+            <p>Faça seu pré-cadastro com nome, CPF, data de nascimento e renda. Você recebe um protocolo e nossa equipe inicia a análise.</p>
 
             <div class="contact-details">
               <div class="contact-detail">
                 <span class="contact-detail-icon" aria-hidden="true">⌖</span>
-                <div><strong>Localização</strong><span>Teresina – Piauí e região</span></div>
+                <div><strong>Obras</strong><span>Teresina – Zonas Sul, Leste e Norte</span></div>
               </div>
               <div class="contact-detail">
                 <span class="contact-detail-icon" aria-hidden="true">◷</span>
@@ -610,7 +687,7 @@
           </div>
 
           <div class="contact-form-wrap">
-            <h3>Solicite uma proposta</h3>
+            <h3>Pré-cadastro</h3>
             <p>Campos com * são obrigatórios.</p>
 
             <form id="contactForm" novalidate>
@@ -621,67 +698,67 @@
               </div>
 
               <div class="form-grid">
-                <div class="field">
+                <div class="field field-full">
                   <label for="name">Nome completo *</label>
                   <input id="name" name="name" type="text" maxlength="80" autocomplete="name" required>
+                </div>
+                <div class="field">
+                  <label for="cpf">CPF *</label>
+                  <input id="cpf" name="cpf" type="text" inputmode="numeric" maxlength="14" placeholder="000.000.000-00" autocomplete="off" required>
+                </div>
+                <div class="field">
+                  <label for="birth">Data de nascimento *</label>
+                  <input id="birth" name="birth" type="date" min="1900-01-01" autocomplete="bday" required>
+                </div>
+                <div class="field">
+                  <label for="income">Renda familiar mensal *</label>
+                  <select id="income" name="income" required>
+                    <option value="">Selecione</option>
+                    <option>Até R$ 2.850</option>
+                    <option>De R$ 2.850 a R$ 4.700</option>
+                    <option>De R$ 4.700 a R$ 8.600</option>
+                    <option>De R$ 8.600 a R$ 12.000</option>
+                    <option>Acima de R$ 12.000</option>
+                  </select>
                 </div>
                 <div class="field">
                   <label for="phone">Telefone / WhatsApp *</label>
                   <input id="phone" name="phone" type="tel" inputmode="tel" maxlength="20" placeholder="(86) 99999-9999" autocomplete="tel" required>
                 </div>
                 <div class="field">
-                  <label for="email">E-mail *</label>
-                  <input id="email" name="email" type="email" maxlength="120" placeholder="seuemail@exemplo.com" autocomplete="email" required>
+                  <label for="city">Cidade / bairro *</label>
+                  <input id="city" name="city" type="text" maxlength="60" placeholder="Teresina – Zona Sul" autocomplete="address-level2" required>
                 </div>
                 <div class="field">
-                  <label for="city">Cidade da obra *</label>
-                  <input id="city" name="city" type="text" maxlength="60" placeholder="Teresina – PI" autocomplete="address-level2" required>
-                </div>
-                <div class="field">
-                  <label for="clientType">Tipo de cliente *</label>
-                  <select id="clientType" name="clientType" required>
-                    <option value="">Selecione</option>
-                    <option>Pessoa física</option>
-                    <option>Empresa</option>
-                    <option>Condomínio</option>
-                    <option>Instituição</option>
-                  </select>
-                </div>
-                <div class="field">
-                  <label for="service">Serviço de interesse *</label>
+                  <label for="service">O que você procura? *</label>
                   <select id="service" name="service" required>
                     <option value="">Selecione</option>
-                    <option>Construção civil</option>
+                    <option>Quero comprar minha casa</option>
+                    <option>Construir no meu terreno</option>
+                    <option>Reforma</option>
+                    <option>Avaliação de imóvel</option>
                     <option>Projetos de engenharia</option>
-                    <option>Reformas</option>
-                    <option>Preciso de orientação</option>
                   </select>
                 </div>
                 <div class="field field-full">
-                  <label for="deadline">Quando pretende iniciar?</label>
-                  <select id="deadline" name="deadline">
-                    <option value="">Prefiro não informar</option>
-                    <option>Imediatamente</option>
-                    <option>Em até 3 meses</option>
-                    <option>Entre 3 e 6 meses</option>
-                    <option>Ainda estou planejando</option>
-                  </select>
+                  <label for="email">E-mail (opcional)</label>
+                  <input id="email" name="email" type="email" maxlength="120" placeholder="seuemail@exemplo.com" autocomplete="email">
                 </div>
                 <div class="field field-full">
-                  <label for="message">Descreva seu projeto *</label>
-                  <textarea id="message" name="message" maxlength="800" placeholder="Tipo de obra, metragem aproximada, o que precisa ser feito..." required></textarea>
+                  <label for="message">Observações (opcional)</label>
+                  <textarea id="message" name="message" maxlength="800" placeholder="Conte o que precisa: tamanho da família, se já tem terreno, dúvidas..."></textarea>
                   <span class="char-count" id="charCount">0 / 800</span>
                 </div>
                 <div class="field field-full field-check">
                   <input id="consent" name="consent" type="checkbox" required>
-                  <label for="consent">Concordo em compartilhar estes dados com o Grupo RS para receber o atendimento, conforme a <a href="privacidade.html">política de privacidade</a> (LGPD). *</label>
+                  <label for="consent">Concordo em compartilhar estes dados (incluindo CPF, data de nascimento e renda) com o Grupo RS para a análise do meu cadastro, conforme a <a href="privacidade.html">política de privacidade</a> (LGPD). *</label>
                 </div>
               </div>
-              <button class="button button-dark form-submit" type="submit">Revisar e enviar pelo WhatsApp <span class="arrow">↗</span></button>
+              <button class="button button-dark form-submit" type="submit">Revisar e enviar pré-cadastro <span class="arrow">↗</span></button>
               <div class="form-message" id="formMessage" role="alert" aria-live="assertive"></div>
               <p class="form-note">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
-                Nenhum dado é armazenado por esta página. Links colados na descrição são removidos por segurança.
+                Nenhum dado é armazenado por esta página: ele vai direto para o WhatsApp oficial. Links colados nas observações são removidos por segurança.
               </p>
             </form>
           </div>
@@ -720,14 +797,15 @@
           <span class="brand-mark">RS</span>
           <span><span class="brand-name">GRUPO RS</span><span class="brand-subtitle">ENGENHARIA CIVIL</span></span>
         </a>
-        <p>Construção civil, projetos de engenharia e reformas em Teresina–PI e região.</p>
+        <p>Casa própria, construção, projetos e reformas em Teresina–PI. Avaliações de imóveis no PI, CE e MA.</p>
       </div>
       <div>
         <h3>Serviços</h3>
         <a href="construcao-civil-teresina.html">Construção civil em Teresina</a>
         <a href="projetos-de-engenharia-teresina.html">Projetos de engenharia</a>
         <a href="reformas-em-teresina.html">Reformas em Teresina</a>
-        <a href="#areas">Áreas atendidas</a>
+        <a href="#atuacao">Área de atuação</a>
+        <a href="portal-cliente.html">Portal do Cliente</a>
       </div>
       <div>
         <h3>Segurança</h3>

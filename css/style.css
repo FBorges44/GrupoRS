@@ -127,6 +127,9 @@ svg { flex-shrink: 0; }
   content: ""; position: absolute; inset: 0;
   background:
     linear-gradient(90deg, rgba(7,21,37,.97) 0%, rgba(7,21,37,.86) 48%, rgba(7,21,37,.45) 100%),
+    /* Foto do NOVO PROJETO: salve a imagem em assets/hero-novo-projeto.jpg (ideal 2000x1200).
+       Enquanto o arquivo não existir, aparece a foto ilustrativa abaixo. */
+    url("../assets/hero-novo-projeto.jpg") center 48%/cover,
     url("https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=2000&q=80") center 48%/cover;
 }
 .hero::after {
@@ -576,6 +579,51 @@ body:not(.has-reveal) .step::after, .step.is-visible::after { transform: scaleX(
 .related-card em { color: var(--blue); font-style: normal; font-size: .82rem; font-weight: 700; }
 .footer-bottom a { color: #B9C5D1; }
 
+/* Informação importante (barra de aviso) */
+.notice-bar { background: var(--gold); color: var(--navy); font-size: .8rem; }
+.notice-inner { min-height: 44px; display: flex; align-items: center; gap: 14px; padding: 8px 0; }
+.notice-tag { flex-shrink: 0; padding: 3px 9px; background: var(--navy); color: var(--gold-light); font-size: .64rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.notice-inner p { margin: 0; line-height: 1.45; }
+.notice-link { margin-left: auto; flex-shrink: 0; color: var(--navy); font-weight: 700; text-decoration: none; }
+.notice-link:hover { text-decoration: underline; }
+
+/* Lançamento 21/12 */
+.launch { padding: 80px 0; background: linear-gradient(110deg, var(--navy-3) 0%, var(--blue) 100%); color: var(--white); }
+.launch-inner { display: grid; grid-template-columns: 1.2fr 1fr; gap: 60px; align-items: center; }
+.launch .eyebrow { color: var(--gold-light); }
+.launch h2 { margin-top: 14px; font-family: var(--display); font-size: clamp(1.9rem, 3.6vw, 2.7rem); line-height: 1.12; letter-spacing: -.04em; }
+.launch-copy p { margin: 16px 0 28px; color: #C7D1DB; max-width: 520px; }
+.launch-copy strong { color: var(--gold-light); }
+.launch-countdown { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.launch-countdown > div { padding: 22px 10px; text-align: center; border: 1px solid rgba(216,182,111,.4); background: rgba(255,255,255,.04); }
+.launch-countdown strong { display: block; color: var(--gold-light); font-family: var(--display); font-size: clamp(2rem, 4vw, 3rem); line-height: 1; }
+.launch-countdown span { display: block; margin-top: 8px; color: #B9C5D1; font-size: .74rem; letter-spacing: .14em; text-transform: uppercase; }
+.launch-status { grid-column: 1 / -1; color: #C7D1DB; font-size: .82rem; text-align: center; }
+.launch-countdown.is-live > div { display: none; }
+.launch-countdown.is-live .launch-status { padding: 26px; border: 1px solid var(--gold); color: var(--white); font-size: 1.05rem; font-weight: 600; }
+
+/* Área de atuação */
+.atuacao { display: grid; gap: 18px; }
+.atuacao-card { padding: 26px; border: 1px solid var(--line); background: var(--white); }
+.atuacao-label { color: var(--gold); font-size: .7rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+.atuacao-card h3 { margin: 6px 0 16px; color: var(--navy); font-family: var(--display); font-size: 1.2rem; }
+
+/* Etapas */
+.steps-group { margin: 0 0 26px; color: var(--gold-light); font-family: var(--display); font-size: .8rem; letter-spacing: .16em; text-transform: uppercase; }
+.steps-build { grid-template-columns: repeat(2, 1fr); max-width: 50%; margin-top: 0; }
+.steps-docs { margin-bottom: 56px; }
+.step-time { display: inline-block; margin-top: 14px; padding: 4px 10px; border: 1px solid rgba(216,182,111,.45); color: var(--gold-light); font-size: .72rem; font-weight: 700; }
+.steps-note { margin-top: 34px; color: #93A3B4; font-size: .78rem; }
+
+/* Portal do Cliente (chamada na home) */
+.portal-teaser { background: var(--off-white); }
+.portal-teaser-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+.portal-teaser .section-heading { margin-bottom: 0; }
+.portal-features { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.portal-features li { padding: 24px; background: var(--white); border-top: 3px solid var(--gold); }
+.portal-features strong { display: block; color: var(--navy); font-family: var(--display); }
+.portal-features span { display: block; margin-top: 6px; color: var(--muted); font-size: .84rem; line-height: 1.6; }
+
 /* Responsivo */
 @media (max-width: 1100px) {
   .main-nav { gap: 17px; }
@@ -583,7 +631,8 @@ body:not(.has-reveal) .step::after, .step.is-visible::after { transform: scaleX(
   .hero-inner { grid-template-columns: 1fr; gap: 50px; }
   .hero-card { max-width: 520px; }
   .security-grid { grid-template-columns: 1fr; }
-  .areas-grid, .page-hero-grid, .audience { grid-template-columns: 1fr; gap: 40px; }
+  .areas-grid, .page-hero-grid, .audience, .launch-inner, .portal-teaser-grid { grid-template-columns: 1fr; gap: 40px; }
+  .steps-build { max-width: none; }
   .page-hero-media { max-width: 560px; }
 }
 @media (max-width: 960px) {
@@ -607,6 +656,7 @@ body:not(.has-reveal) .step::after, .step.is-visible::after { transform: scaleX(
   .segment:nth-child(2) { border-right: 0; }
   .segment:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
   .steps, .commitments { grid-template-columns: 1fr 1fr; gap: 38px 22px; }
+  .notice-link { display: none; }
   .step:nth-child(2)::after { display: none; }
   .contact-panel { grid-template-columns: 1fr; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
@@ -643,7 +693,9 @@ body:not(.has-reveal) .step::after, .step.is-visible::after { transform: scaleX(
   .about-visual { padding: 0 16px 16px 0; }
   .about-visual > img { height: 310px; }
   .about-note { bottom: 30px; max-width: 190px; padding: 15px; }
-  .service-grid, .segment-grid, .steps, .commitments { grid-template-columns: 1fr; }
+  .service-grid, .segment-grid, .steps, .commitments, .portal-features { grid-template-columns: 1fr; }
+  .notice-tag { display: none; }
+  .area-list { grid-template-columns: 1fr; }
   .segment { border-right: 0; border-bottom: 1px solid var(--line); }
   .segment:last-child { border-bottom: 0; }
   .step::after { display: none; }
