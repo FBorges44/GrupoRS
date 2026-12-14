@@ -179,24 +179,134 @@ document.querySelectorAll(".service-link[data-service]").forEach(link => {
   link.addEventListener("click", () => { serviceSelect.value = link.dataset.service; });
 });
 
-// Vindo de uma página de serviço (index.html?servico=Reformas#contato): pré-seleciona o interesse.
+// Vindo de uma página de serviço (index.html?servico=Construção+civil#contato): pré-seleciona o interesse.
 // Só aceita valores da lista branca abaixo.
 try {
   const requested = new URLSearchParams(window.location.search).get("servico");
   const serviceMap = {
     "Construção civil": "Construir no meu terreno",
     "Projetos de engenharia": "Projetos de engenharia",
-    "Reformas": "Reforma"
+    "Avaliação de imóvel": "Avaliação de imóvel"
   };
   if (requested && Object.prototype.hasOwnProperty.call(serviceMap, requested)) serviceSelect.value = serviceMap[requested];
 } catch { /* ignora */ }
 
 /* =====================================================================
-   Lançamento 21/12: contagem regressiva
+   Lançamento: quebra-cabeça que revela uma peça por dia
+   ---------------------------------------------------------------------
+   Configuração no HTML (#puzzle): data-start (dia da 1ª peça),
+   data-cols x data-rows (total de peças = total de dias) e data-image.
+   Os dias contam no horário de Teresina (UTC-3, sem horário de verão).
+   Prévia para a equipe: index.html?pecas=5#lancamento mostra 5 peças.
    ===================================================================== */
-const launchBox = document.getElementById("launchCountdown");
-if (launchBox) {
-  const launchAt = Date.parse(launchBox.dataset.launch);
+const puzzle = document.getElementById("puzzle");
+if (puzzle) {
+  const SVG_NS = "http://www.w3.org/2000/svg";
+  const W = 1200, H = 900;
+  const cols = Math.max(2, Number(puzzle.dataset.cols) || 4);
+  const rows = Math.max(2, Number(puzzle.dataset.rows) || 3);
+  const total = cols * rows;
+  const pw = W / cols, ph = H / rows;
+  const DAY = 86400000, TZ_OFFSET = -3 * 3600000;
+  const startUtc = Date.parse(`${puzzle.dataset.start}T00:00:00Z`) - TZ_OFFSET; // meia-noite em Teresina
+  const svg = document.getElementById("puzzleSvg");
+
+  // Gerador pseudoaleatório fixo: todos os visitantes veem o mesmo desenho e a mesma ordem.
+  let seed = 2112;
+  const rand = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+  const hEdge = [...Array(rows + 1)].map((_, r) => [...Array(cols)].map(() => (r === 0 || r === rows ? 0 : (rand() > .5 ? 1 : -1))));
+  const vEdge = [...Array(rows)].map(() => [...Array(cols + 1)].map((_, c) => (c === 0 || c === cols ? 0 : (rand() > .5 ? 1 : -1))));
+  const order = [...Array(total).keys()];
+  for (let k = order.length - 1; k > 0; k--) { const m = Math.floor(rand() * (k + 1)); [order[k], order[m]] = [order[m], order[k]]; }
+
+  // Borda com encaixe: (x0,y0)→(x1,y1); nx,ny = direção absoluta do encaixe; v = +1/-1/0
+  function edge(x0, y0, x1, y1, nx, ny, v) {
+    if (!v) return `L${x1.toFixed(1)},${y1.toFixed(1)}`;
+    const L = Math.hypot(x1 - x0, y1 - y0), dx = (x1 - x0) / L, dy = (y1 - y0) / L;
+    const P = (a, b) => `${(x0 + dx * a * L + nx * b * L * v).toFixed(1)},${(y0 + dy * a * L + ny * b * L * v).toFixed(1)}`;
+    return `L${P(.36, 0)} C${P(.42, .02)} ${P(.29, .24)} ${P(.5, .24)} C${P(.71, .24)} ${P(.58, .02)} ${P(.64, 0)} L${x1.toFixed(1)},${y1.toFixed(1)}`;
+  }
+  function piecePath(r, c) {
+    const x = c * pw, y = r * ph;
+    return `M${x},${y} ` +
+      edge(x, y, x + pw, y, 0, 1, hEdge[r][c]) + " " +
+      edge(x + pw, y, x + pw, y + ph, 1, 0, vEdge[r][c + 1]) + " " +
+      edge(x + pw, y + ph, x, y + ph, 0, 1, hEdge[r + 1][c]) + " " +
+      edge(x, y + ph, x, y, 1, 0, vEdge[r][c]) + " Z";
+  }
+  const make = (tag, attrs) => {
+    const node = document.createElementNS(SVG_NS, tag);
+    Object.entries(attrs).forEach(([k, v]) => node.setAttribute(k, v));
+    return node;
+  };
+  const dayLabel = n => {
+    const d = new Date(startUtc + TZ_OFFSET + n * DAY);
+    return `${String(d.getUTCDate()).padStart(2, "0")}/${String(d.getUTCMonth() + 1).padStart(2, "0")}`;
+  };
+
+  // Quantas peças já foram reveladas hoje
+  const todayIndex = Math.floor((Date.now() - startUtc) / DAY);
+  let revealed = Math.min(Math.max(todayIndex + 1, 0), total);
+  try {
+    const preview = new URLSearchParams(window.location.search).get("pecas");
+    if (preview !== null && /^\d{1,2}$/.test(preview)) revealed = Math.min(Number(preview), total);
+  } catch { /* ignora */ }
+
+  // Foto (com alternativa se assets/quebra-cabeca.jpg ainda não existir)
+  const photo = make("image", { x: 0, y: 0, width: W, height: H, preserveAspectRatio: "xMidYMid slice" });
+  svg.append(photo);
+  const probe = new Image();
+  probe.onload = () => photo.setAttribute("href", probe.src);
+  probe.onerror = () => photo.setAttribute("href", puzzle.dataset.fallback);
+  probe.src = puzzle.dataset.image;
+
+  const lines = make("g", { class: "puzzle-lines" });
+  const covers = make("g", { class: "puzzle-covers" });
+  svg.append(lines, covers);
+
+  const pieceByDay = [];
+  order.forEach((pieceIndex, day) => {
+    const r = Math.floor(pieceIndex / cols), c = pieceIndex % cols;
+    const d = piecePath(r, c);
+    lines.append(make("path", { d }));
+    const g = make("g", { class: "puzzle-piece" });
+    g.append(make("path", { d }));
+    const label = make("text", { x: c * pw + pw / 2, y: r * ph + ph / 2 + 4, "text-anchor": "middle" });
+    label.textContent = dayLabel(day);
+    const sub = make("text", { x: c * pw + pw / 2, y: r * ph + ph / 2 + 34, "text-anchor": "middle", class: "puzzle-sub" });
+    sub.textContent = "peça do dia";
+    g.append(label, sub);
+    covers.append(g);
+    pieceByDay[day] = g;
+  });
+  // peças de hoje e anteriores saem; a de hoje por último, com destaque
+  const playReveal = () => {
+    for (let day = 0; day < revealed; day++) {
+      const g = pieceByDay[day];
+      const isToday = day === revealed - 1 && revealed > 0;
+      g.style.animationDelay = reduceMotionPuzzle ? "0s" : `${isToday ? 300 + day * 70 : day * 70}ms`;
+      g.classList.add(isToday ? "is-today" : "is-revealed");
+    }
+  };
+  const reduceMotionPuzzle = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if ("IntersectionObserver" in window && !reduceMotionPuzzle) {
+    const io = new IntersectionObserver(entries => {
+      if (entries.some(e => e.isIntersecting)) { playReveal(); io.disconnect(); }
+    }, { threshold: .35 });
+    io.observe(puzzle);
+  } else {
+    playReveal();
+  }
+
+  const caption = document.getElementById("puzzleCaption");
+  caption.textContent = revealed >= total
+    ? "Quebra-cabeça completo! Conheça o novo projeto do Grupo R&S."
+    : revealed === 0
+      ? `As peças começam a aparecer em ${dayLabel(0)}. São ${total} peças, uma por dia.`
+      : `${revealed} de ${total} peças reveladas · última peça em ${dayLabel(total - 1)}`;
+
+  // Contagem para a próxima peça
+  const launchBox = document.getElementById("launchCountdown");
   const launchStatus = document.getElementById("launchStatus");
   const units = {
     days: launchBox.querySelector("[data-unit='days']"),
@@ -204,21 +314,23 @@ if (launchBox) {
     minutes: launchBox.querySelector("[data-unit='minutes']")
   };
   const tick = () => {
-    const diff = launchAt - Date.now();
-    if (!Number.isFinite(launchAt) || diff <= 0) {
+    if (revealed >= total) {
       launchBox.classList.add("is-live");
-      launchStatus.textContent = "Os spoilers do novo projeto já começaram! Fique atento às atualizações.";
+      launchStatus.textContent = "Todas as peças foram reveladas!";
       return false;
     }
+    const next = startUtc + Math.max(todayIndex + 1, 0) * DAY;
+    const diff = Math.max(next - Date.now(), 0);
     const totalMinutes = Math.floor(diff / 60000);
     units.days.textContent = String(Math.floor(totalMinutes / 1440));
     units.hours.textContent = String(Math.floor((totalMinutes % 1440) / 60)).padStart(2, "0");
     units.minutes.textContent = String(totalMinutes % 60).padStart(2, "0");
+    launchStatus.textContent = revealed === 0 ? "Primeira peça em" : "Próxima peça em";
+    launchStatus.style.order = "-1";
+    if (diff === 0) window.location.reload();
     return true;
   };
-  if (tick()) {
-    const timer = setInterval(() => { if (!tick()) clearInterval(timer); }, 30000);
-  }
+  if (tick()) setInterval(tick, 30000);
 }
 
 /* =====================================================================
@@ -447,7 +559,7 @@ function validate(data) {
 
 const ALLOWED = {
   income: ["Até R$ 2.850", "De R$ 2.850 a R$ 4.700", "De R$ 4.700 a R$ 8.600", "De R$ 8.600 a R$ 12.000", "Acima de R$ 12.000"],
-  service: ["Quero comprar minha casa", "Construir no meu terreno", "Reforma", "Avaliação de imóvel", "Projetos de engenharia"]
+  service: ["Quero comprar minha casa", "Construir no meu terreno", "Avaliação de imóvel", "Projetos de engenharia"]
 };
 const pick = (value, list) => (list.includes(value) ? value : "");
 
